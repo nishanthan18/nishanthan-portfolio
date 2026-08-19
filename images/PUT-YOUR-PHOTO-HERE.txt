@@ -1,0 +1,1 @@
+Place your profile photo here and name it profile.jpg (or update the <img src> path in index.html).
