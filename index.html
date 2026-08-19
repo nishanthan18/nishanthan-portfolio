@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,35 +8,51 @@
     <title>Nishanthan GS | AI • ML • Data Analytics</title>
 
     <meta name="description"
-          content="Nishanthan GS — AI, Machine Learning and Data Analytics portfolio.">
+        content="Nishanthan GS — AI, Machine Learning and Data Analytics portfolio.">
 
     <meta name="theme-color" content="#050816">
 
-    <!-- Fonts -->
+    <!-- =========================================================
+         FONTS
+    ========================================================= -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
-    <!-- Icons -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- =========================================================
+         ICONS
+    ========================================================= -->
 
-        <link rel="stylesheet" href="css/style.css">
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- =========================================================
+         CSS
+    ========================================================= -->
+
+    <link rel="stylesheet" href="css/style.css">
 
 </head>
 
 
 <body>
 
-    <!-- Progress -->
+    <!-- =========================================================
+         GLOBAL UI
+    ========================================================= -->
+
+    <!-- Scroll Progress -->
     <div class="progress" id="progress"></div>
 
-    <!-- Cursor -->
+    <!-- Cursor Glow -->
     <div class="cursor-glow" id="cursorGlow"></div>
 
-    <!-- Background -->
+    <!-- Animated Background -->
     <canvas id="network"></canvas>
 
 
@@ -45,6 +62,7 @@
 
     <nav>
 
+        <!-- Logo -->
         <a href="#home" class="logo">
 
             <span class="logo-dot"></span>
@@ -54,6 +72,7 @@
         </a>
 
 
+        <!-- Navigation Links -->
         <div class="nav-links">
 
             <a href="#about">about</a>
@@ -69,8 +88,10 @@
         </div>
 
 
+        <!-- Navigation Actions -->
         <div class="nav-actions">
 
+            <!-- Command Palette -->
             <button
                 class="icon-btn"
                 onclick="openCommandPalette()"
@@ -80,9 +101,12 @@
 
             </button>
 
+
+            <!-- Mobile Menu -->
             <button
                 class="icon-btn mobile-menu"
-                onclick="openCommandPalette()">
+                onclick="openCommandPalette()"
+                title="Menu">
 
                 <i class="fas fa-bars"></i>
 
@@ -94,101 +118,140 @@
 
 
     <!-- =========================================================
-         HERO
+         MAIN CONTENT
     ========================================================= -->
 
     <main>
 
-        <section
-            id="home"
-            class="hero">
+
+        <!-- =====================================================
+             HERO SECTION
+        ===================================================== -->
+
+        <section id="home" class="hero">
 
             <div class="container">
 
                 <div class="hero-grid">
 
 
-                    <div>
+                    <!-- =================================================
+                         HERO CONTENT
+                    ================================================= -->
 
-                        <div class="eyebrow">
+                    <div class="hero-content">
 
-                            <i class="fas fa-circle"></i>
 
-                            OPEN TO OPPORTUNITIES
+                        <!-- Profile Photo -->
+                        <div class="hero-profile">
+
+                            <img
+                                src="images/Nishanthan.jpg"
+                                alt="Nishanthan GS"
+                                class="profile-photo">
 
                         </div>
 
 
-                        <h1>
-
-                            Building
-
-                            <span class="gradient-text">
-                                intelligent
-                            </span>
-
-                            systems.
-
-                        </h1>
+                        <!-- Hero Text -->
+                        <div class="hero-text">
 
 
-                        <p class="hero-description">
+                            <!-- Eyebrow -->
+                            <div class="eyebrow">
 
-                            I'm Nishanthan GS — an AI/ML and Data Analytics
-                            developer focused on building practical software,
-                            machine learning systems, automation tools and
-                            data-driven applications.
+                                AI / ML • DATA ANALYTICS • SOFTWARE
 
-                        </p>
+                            </div>
 
 
-                        <div class="hero-buttons">
+                            <!-- Main Heading -->
+                            <h1>
 
-                            <a
-                                href="#projects"
-                                class="btn btn-primary">
+                                Building
 
-                                Explore Projects
+                                <span class="gradient-text">
+                                    intelligent
+                                </span>
 
-                                <i class="fas fa-arrow-down"></i>
+                                systems.
 
-                            </a>
-
-
-                            <a
-                                href="https://github.com/nishanthan18"
-                                target="_blank"
-                                class="btn btn-outline">
-
-                                <i class="fab fa-github"></i>
-
-                                GitHub
-
-                            </a>
+                            </h1>
 
 
-                            <a
-                                href="https://www.linkedin.com/in/nishanthan-gs-92a88a259/"
-                                target="_blank"
-                                class="btn btn-outline">
+                            <!-- Description -->
+                            <p class="hero-description">
 
-                                <i class="fab fa-linkedin"></i>
+                                I'm Nishanthan GS — an AI/ML and Data Analytics
+                                developer focused on building practical software,
+                                machine learning systems, automation tools and
+                                data-driven applications.
 
-                                LinkedIn
+                            </p>
 
-                            </a>
+
+                            <!-- Hero Buttons -->
+                            <div class="hero-buttons">
+
+
+                                <!-- Projects -->
+                                <a
+                                    href="#projects"
+                                    class="btn btn-primary">
+
+                                    Explore Projects
+
+                                    <i class="fas fa-arrow-down"></i>
+
+                                </a>
+
+
+                                <!-- GitHub -->
+                                <a
+                                    href="https://github.com/nishanthan18"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="btn btn-outline">
+
+                                    <i class="fab fa-github"></i>
+
+                                    GitHub
+
+                                </a>
+
+
+                                <!-- LinkedIn -->
+                                <a
+                                    href="https://www.linkedin.com/in/nishanthan-gs-92a88a259/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="btn btn-outline">
+
+                                    <i class="fab fa-linkedin"></i>
+
+                                    LinkedIn
+
+                                </a>
+
+                            </div>
 
                         </div>
 
                     </div>
 
 
-                    <!-- TERMINAL -->
+                    <!-- =================================================
+                         TERMINAL
+                    ================================================= -->
 
-                    <div>
+                    <div class="hero-terminal">
 
+
+                        <!-- Terminal Window -->
                         <div class="terminal">
 
+
+                            <!-- Terminal Header -->
                             <div class="terminal-top">
 
                                 <span class="terminal-dot red"></span>
@@ -197,66 +260,80 @@
 
                                 <span class="terminal-dot green"></span>
 
-                                <span style="margin-left:8px;">
+                                <span style="margin-left: 8px;">
                                     nishanthan@portfolio
                                 </span>
 
                             </div>
 
 
+                            <!-- Terminal Body -->
                             <div
                                 class="terminal-body"
                                 id="terminalOutput">
+
 
                                 <div class="terminal-line">
                                     $ system --initialize
                                 </div>
 
+
                                 <div class="terminal-output">
                                     ✓ portfolio system initialized
                                 </div>
+
 
                                 <div class="terminal-output">
                                     ✓ AI/ML modules loaded
                                 </div>
 
+
                                 <div class="terminal-output">
                                     ✓ data analytics modules loaded
                                 </div>
+
 
                                 <div class="terminal-purple">
                                     → role: developer
                                 </div>
 
+
                                 <div class="terminal-green">
                                     → status: available
                                 </div>
+
 
                                 <div class="terminal-line">
                                     ─────────────────────────
                                 </div>
 
+
                                 <div class="terminal-line">
                                     Try:
                                 </div>
+
 
                                 <div class="terminal-output">
                                     about
                                 </div>
 
+
                                 <div class="terminal-output">
                                     projects
                                 </div>
 
+
                                 <div class="terminal-output">
                                     skills
                                 </div>
+
 
                                 <div class="terminal-output">
                                     contact
                                 </div>
 
 
+                                <!-- Terminal Input -->
                                 <div class="terminal-input">
 
                                     <span>$</span>
@@ -273,8 +350,11 @@
                         </div>
 
 
+                        <!-- System Information -->
                         <div class="system-panel">
 
+
+                            <!-- Status -->
                             <div class="system-item">
 
                                 <small>STATUS</small>
@@ -285,6 +365,8 @@
 
                             </div>
 
+
+                            <!-- Focus -->
                             <div class="system-item">
 
                                 <small>FOCUS</small>
@@ -295,6 +377,8 @@
 
                             </div>
 
+
+                            <!-- Location -->
                             <div class="system-item">
 
                                 <small>LOCATION</small>
@@ -317,13 +401,15 @@
 
 
         <!-- =====================================================
-             METRICS
+             ABOUT / PROFILE
         ===================================================== -->
 
         <section id="about">
 
             <div class="container">
 
+
+                <!-- Section Header -->
                 <div class="section-head">
 
                     <div>
@@ -338,6 +424,7 @@
 
                     </div>
 
+
                     <p class="section-description">
 
                         A quick overview of my technical journey,
@@ -348,8 +435,11 @@
                 </div>
 
 
+                <!-- Metrics -->
                 <div class="metrics">
 
+
+                    <!-- Projects -->
                     <div class="metric">
 
                         <div
@@ -367,6 +457,7 @@
                     </div>
 
 
+                    <!-- Internships -->
                     <div class="metric">
 
                         <div
@@ -384,6 +475,7 @@
                     </div>
 
 
+                    <!-- Technologies -->
                     <div class="metric">
 
                         <div
@@ -401,6 +493,7 @@
                     </div>
 
 
+                    <!-- Curiosity -->
                     <div class="metric">
 
                         <div
@@ -420,10 +513,13 @@
                 </div>
 
 
+                <!-- About Cards -->
                 <div
                     class="about-grid"
-                    style="margin-top:20px;">
+                    style="margin-top: 20px;">
 
+
+                    <!-- Engineering Mindset -->
                     <div class="about-card">
 
                         <h3>
@@ -442,6 +538,7 @@
                     </div>
 
 
+                    <!-- Current Direction -->
                     <div class="about-card">
 
                         <h3>
@@ -450,11 +547,11 @@
 
                         <div class="terminal-code">
 
-                            > Generative AI<br>
-                            > Machine Learning<br>
-                            > Data Analytics<br>
-                            > LLM Applications<br>
-                            > Software Systems
+                            &gt; Generative AI<br>
+                            &gt; Machine Learning<br>
+                            &gt; Data Analytics<br>
+                            &gt; LLM Applications<br>
+                            &gt; Software Systems
 
                         </div>
 
@@ -475,6 +572,8 @@
 
             <div class="container">
 
+
+                <!-- Section Header -->
                 <div class="section-head">
 
                     <div>
@@ -492,9 +591,11 @@
                 </div>
 
 
+                <!-- Skills Grid -->
                 <div class="skills-grid">
 
 
+                    <!-- AI / ML -->
                     <div class="skill-card">
 
                         <div class="skill-icon">
@@ -536,6 +637,7 @@
                     </div>
 
 
+                    <!-- Generative AI -->
                     <div class="skill-card">
 
                         <div class="skill-icon">
@@ -576,6 +678,7 @@
                     </div>
 
 
+                    <!-- Data Analytics -->
                     <div class="skill-card">
 
                         <div class="skill-icon">
@@ -616,6 +719,7 @@
                     </div>
 
 
+                    <!-- Software Development -->
                     <div class="skill-card">
 
                         <div class="skill-icon">
@@ -655,7 +759,6 @@
 
                     </div>
 
-
                 </div>
 
             </div>
@@ -671,6 +774,8 @@
 
             <div class="container">
 
+
+                <!-- Section Header -->
                 <div class="section-head">
 
                     <div>
@@ -685,6 +790,7 @@
 
                     </div>
 
+
                     <p class="section-description">
 
                         A collection of AI, machine learning,
@@ -695,8 +801,7 @@
                 </div>
 
 
-                <!-- FILTER -->
-
+                <!-- Project Filters -->
                 <div class="project-controls">
 
                     <button
@@ -742,10 +847,13 @@
                 </div>
 
 
+                <!-- Project Grid -->
                 <div class="project-grid">
 
 
-                    <!-- PROJECT 1 -->
+                    <!-- =================================================
+                         PROJECT 1
+                    ================================================= -->
 
                     <article
                         class="project"
@@ -761,7 +869,9 @@
 
                                 <a
                                     href="https://github.com/nishanthan18"
-                                    target="_blank">
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="GitHub">
 
                                     <i class="fab fa-github"></i>
 
@@ -804,7 +914,9 @@
                     </article>
 
 
-                    <!-- PROJECT 2 -->
+                    <!-- =================================================
+                         PROJECT 2
+                    ================================================= -->
 
                     <article
                         class="project"
@@ -820,7 +932,9 @@
 
                                 <a
                                     href="https://github.com/nishanthan18/Arogyam.ai"
-                                    target="_blank">
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="GitHub">
 
                                     <i class="fab fa-github"></i>
 
@@ -863,7 +977,9 @@
                     </article>
 
 
-                    <!-- PROJECT 3 -->
+                    <!-- =================================================
+                         PROJECT 3
+                    ================================================= -->
 
                     <article
                         class="project"
@@ -879,7 +995,9 @@
 
                                 <a
                                     href="https://github.com/nishanthan18"
-                                    target="_blank">
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="GitHub">
 
                                     <i class="fab fa-github"></i>
 
@@ -921,7 +1039,9 @@
                     </article>
 
 
-                    <!-- PROJECT 4 -->
+                    <!-- =================================================
+                         PROJECT 4
+                    ================================================= -->
 
                     <article
                         class="project"
@@ -937,7 +1057,9 @@
 
                                 <a
                                     href="https://github.com/nishanthan18/profile_matrix"
-                                    target="_blank">
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="GitHub">
 
                                     <i class="fab fa-github"></i>
 
@@ -979,7 +1101,9 @@
                     </article>
 
 
-                    <!-- PROJECT 5 -->
+                    <!-- =================================================
+                         PROJECT 5
+                    ================================================= -->
 
                     <article
                         class="project"
@@ -995,7 +1119,9 @@
 
                                 <a
                                     href="https://github.com/nishanthan18"
-                                    target="_blank">
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="GitHub">
 
                                     <i class="fab fa-github"></i>
 
@@ -1036,7 +1162,9 @@
                     </article>
 
 
-                    <!-- PROJECT 6 -->
+                    <!-- =================================================
+                         PROJECT 6
+                    ================================================= -->
 
                     <article
                         class="project"
@@ -1052,7 +1180,9 @@
 
                                 <a
                                     href="https://github.com/nishanthan18"
-                                    target="_blank">
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="GitHub">
 
                                     <i class="fab fa-github"></i>
 
@@ -1108,6 +1238,8 @@
 
             <div class="container">
 
+
+                <!-- Section Header -->
                 <div class="section-head">
 
                     <div>
@@ -1125,9 +1257,11 @@
                 </div>
 
 
+                <!-- Timeline -->
                 <div class="timeline">
 
 
+                    <!-- Experience 1 -->
                     <div class="experience">
 
                         <div class="experience-dot"></div>
@@ -1178,6 +1312,7 @@
                     </div>
 
 
+                    <!-- Experience 2 -->
                     <div class="experience">
 
                         <div class="experience-dot"></div>
@@ -1224,6 +1359,7 @@
                     </div>
 
 
+                    <!-- Experience 3 -->
                     <div class="experience">
 
                         <div class="experience-dot"></div>
@@ -1269,6 +1405,7 @@
                     </div>
 
 
+                    <!-- Experience 4 -->
                     <div class="experience">
 
                         <div class="experience-dot"></div>
@@ -1327,17 +1464,26 @@
 
                 <div class="contact">
 
+
+                    <!-- Section Label -->
                     <div class="section-label">
                         // 05 — CONTACT
                     </div>
 
+
+                    <!-- Heading -->
                     <h2>
+
                         Let's build something
+
                         <span class="gradient-text">
                             useful.
                         </span>
+
                     </h2>
 
+
+                    <!-- Description -->
                     <p>
 
                         Open to opportunities in Generative AI,
@@ -1347,9 +1493,11 @@
                     </p>
 
 
+                    <!-- Contact Grid -->
                     <div class="contact-grid">
 
 
+                        <!-- Email -->
                         <a
                             class="contact-card"
                             href="mailto:nishanthangs209@gmail.com">
@@ -1365,10 +1513,12 @@
                         </a>
 
 
+                        <!-- GitHub -->
                         <a
                             class="contact-card"
                             href="https://github.com/nishanthan18"
-                            target="_blank">
+                            target="_blank"
+                            rel="noopener noreferrer">
 
                             <i class="fab fa-github"></i>
 
@@ -1381,10 +1531,12 @@
                         </a>
 
 
+                        <!-- LinkedIn -->
                         <a
                             class="contact-card"
                             href="https://www.linkedin.com/in/nishanthan-gs-92a88a259/"
-                            target="_blank">
+                            target="_blank"
+                            rel="noopener noreferrer">
 
                             <i class="fab fa-linkedin"></i>
 
@@ -1405,6 +1557,7 @@
 
         </section>
 
+
     </main>
 
 
@@ -1417,11 +1570,15 @@
         <div class="container">
 
             <p>
+
                 Designed & built by Nishanthan GS
+
                 <br><br>
+
                 <span>
                     © 2026 • AI / ML • Data • Software
                 </span>
+
             </p>
 
         </div>
@@ -1437,16 +1594,22 @@
         class="modal"
         id="projectModal">
 
+
         <div class="modal-box">
 
+
+            <!-- Close Button -->
             <button
                 class="modal-close"
-                onclick="closeProject()">
+                onclick="closeProject()"
+                aria-label="Close project">
 
                 <i class="fas fa-xmark"></i>
 
             </button>
 
+
+            <!-- Project Type -->
             <div
                 class="section-label"
                 id="modalType">
@@ -1455,17 +1618,24 @@
 
             </div>
 
+
+            <!-- Project Title -->
             <h2 id="modalTitle">
                 Project
             </h2>
 
-            <p id="modalDescription">
-            </p>
 
+            <!-- Project Description -->
+            <p id="modalDescription"></p>
+
+
+            <!-- Project Features -->
             <div
                 class="modal-features"
                 id="modalFeatures">
+
             </div>
+
 
         </div>
 
@@ -1481,8 +1651,11 @@
         id="commandOverlay"
         onclick="closeCommandOutside(event)">
 
+
         <div class="command-box">
 
+
+            <!-- Search -->
             <div class="command-search">
 
                 <i class="fas fa-terminal"></i>
@@ -1495,8 +1668,11 @@
             </div>
 
 
+            <!-- Commands -->
             <div class="commands">
 
+
+                <!-- About -->
                 <div
                     class="command"
                     onclick="commandGo('#about')">
@@ -1510,6 +1686,7 @@
                 </div>
 
 
+                <!-- Skills -->
                 <div
                     class="command"
                     onclick="commandGo('#skills')">
@@ -1523,6 +1700,7 @@
                 </div>
 
 
+                <!-- Projects -->
                 <div
                     class="command"
                     onclick="commandGo('#projects')">
@@ -1536,6 +1714,7 @@
                 </div>
 
 
+                <!-- Experience -->
                 <div
                     class="command"
                     onclick="commandGo('#experience')">
@@ -1549,6 +1728,7 @@
                 </div>
 
 
+                <!-- Contact -->
                 <div
                     class="command"
                     onclick="commandGo('#contact')">
@@ -1562,9 +1742,10 @@
                 </div>
 
 
+                <!-- GitHub -->
                 <div
                     class="command"
-                    onclick="window.open('https://github.com/nishanthan18','_blank')">
+                    onclick="window.open('https://github.com/nishanthan18', '_blank')">
 
                     <span>
                         Open GitHub
@@ -1586,8 +1767,9 @@
          JAVASCRIPT
     ========================================================= -->
 
-        <script src="js/script.js"></script>
+    <script src="js/script.js"></script>
 
 
 </body>
+
 </html>

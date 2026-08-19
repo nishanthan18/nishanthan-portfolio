@@ -1,0 +1,9 @@
+images/
+public/assets/images/
+# Ignore specific image formats in any folder
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.webp
