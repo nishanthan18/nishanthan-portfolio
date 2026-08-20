@@ -1,1776 +1,574 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Nishanthan GS | AI • ML • Data Analytics</title>
-
-    <meta name="description"
-        content="Nishanthan GS — AI, Machine Learning and Data Analytics portfolio.">
-
-    <meta name="theme-color" content="#050816">
-
-    <!-- =========================================================
-         FONTS
-    ========================================================= -->
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-
-    <!-- =========================================================
-         ICONS
-    ========================================================= -->
-
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-    <!-- =========================================================
-         CSS
-    ========================================================= -->
-
-    <link rel="stylesheet" href="css/style.css">
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nishanthan GS — AI · ML · Data Analytics</title>
+<meta name="description" content="Nishanthan GS — AI, Machine Learning and Data Analytics developer building practical intelligent systems.">
+<meta name="theme-color" content="#020408">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
-
-
 <body>
 
-    <!-- =========================================================
-         GLOBAL UI
-    ========================================================= -->
-
-    <!-- Scroll Progress -->
-    <div class="progress" id="progress"></div>
-
-    <!-- Cursor Glow -->
-    <div class="cursor-glow" id="cursorGlow"></div>
-
-    <!-- Animated Background -->
-    <canvas id="network"></canvas>
-
-
-    <!-- =========================================================
-         NAVIGATION
-    ========================================================= -->
-
-    <nav>
-
-        <!-- Logo -->
-        <a href="#home" class="logo">
-
-            <span class="logo-dot"></span>
-
-            <span>NISHANTHAN.GS</span>
-
-        </a>
-
-
-        <!-- Navigation Links -->
-        <div class="nav-links">
-
-            <a href="#about">about</a>
-
-            <a href="#skills">skills</a>
-
-            <a href="#projects">projects</a>
-
-            <a href="#experience">experience</a>
-
-            <a href="#contact">contact</a>
-
-        </div>
-
-
-        <!-- Navigation Actions -->
-        <div class="nav-actions">
-
-            <!-- Command Palette -->
-            <button
-                class="icon-btn"
-                onclick="openCommandPalette()"
-                title="Command Palette">
-
-                <i class="fas fa-terminal"></i>
-
-            </button>
-
-
-            <!-- Mobile Menu -->
-            <button
-                class="icon-btn mobile-menu"
-                onclick="openCommandPalette()"
-                title="Menu">
-
-                <i class="fas fa-bars"></i>
-
-            </button>
-
-        </div>
-
-    </nav>
-
-
-    <!-- =========================================================
-         MAIN CONTENT
-    ========================================================= -->
-
-    <main>
-
-
-        <!-- =====================================================
-             HERO SECTION
-        ===================================================== -->
-
-        <section id="home" class="hero">
-
-            <div class="container">
-
-                <div class="hero-grid">
-
-
-                    <!-- =================================================
-                         HERO CONTENT
-                    ================================================= -->
-
-                    <div class="hero-content">
-
-
-                        <!-- Profile Photo -->
-                        <div class="hero-profile">
-
-                            <img
-<img
-                                src="images/Nishanthan.jpg"
-                                alt="Nishanthan GS"
-                                class="profile-photo">
-
-                        </div>
-
-
-                        <!-- Hero Text -->
-                        <div class="hero-text">
-
-
-                            <!-- Eyebrow -->
-                            <div class="eyebrow">
-
-                                AI / ML • DATA ANALYTICS • SOFTWARE
-
-                            </div>
-
-
-                            <!-- Main Heading -->
-                            <h1>
-
-                                Building
-
-                                <span class="gradient-text">
-                                    intelligent
-                                </span>
-
-                                systems.
-
-                            </h1>
-
-
-                            <!-- Description -->
-                            <p class="hero-description">
-
-                                I'm Nishanthan GS — an AI/ML and Data Analytics
-                                developer focused on building practical software,
-                                machine learning systems, automation tools and
-                                data-driven applications.
-
-                            </p>
-
-
-                            <!-- Hero Buttons -->
-                            <div class="hero-buttons">
-
-
-                                <!-- Projects -->
-                                <a
-                                    href="#projects"
-                                    class="btn btn-primary">
-
-                                    Explore Projects
-
-                                    <i class="fas fa-arrow-down"></i>
-
-                                </a>
-
-
-                                <!-- GitHub -->
-                                <a
-                                    href="https://github.com/nishanthan18"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="btn btn-outline">
-
-                                    <i class="fab fa-github"></i>
-
-                                    GitHub
-
-                                </a>
-
-
-                                <!-- LinkedIn -->
-                                <a
-                                    href="https://www.linkedin.com/in/nishanthan-gs-92a88a259/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="btn btn-outline">
-
-                                    <i class="fab fa-linkedin"></i>
-
-                                    LinkedIn
-
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- =================================================
-                         TERMINAL
-                    ================================================= -->
-
-                    <div class="hero-terminal">
-
-
-                        <!-- Terminal Window -->
-                        <div class="terminal">
-
-
-                            <!-- Terminal Header -->
-                            <div class="terminal-top">
-
-                                <span class="terminal-dot red"></span>
-
-                                <span class="terminal-dot yellow"></span>
-
-                                <span class="terminal-dot green"></span>
-
-                                <span style="margin-left: 8px;">
-                                    nishanthan@portfolio
-                                </span>
-
-                            </div>
-
-
-                            <!-- Terminal Body -->
-                            <div
-                                class="terminal-body"
-                                id="terminalOutput">
-
-
-                                <div class="terminal-line">
-                                    $ system --initialize
-                                </div>
-
-
-                                <div class="terminal-output">
-                                    ✓ portfolio system initialized
-                                </div>
-
-
-                                <div class="terminal-output">
-                                    ✓ AI/ML modules loaded
-                                </div>
-
-
-                                <div class="terminal-output">
-                                    ✓ data analytics modules loaded
-                                </div>
-
-
-                                <div class="terminal-purple">
-                                    → role: developer
-                                </div>
-
-
-                                <div class="terminal-green">
-                                    → status: available
-                                </div>
-
-
-                                <div class="terminal-line">
-                                    ─────────────────────────
-                                </div>
-
-
-                                <div class="terminal-line">
-                                    Try:
-                                </div>
-
-
-                                <div class="terminal-output">
-                                    about
-                                </div>
-
-
-                                <div class="terminal-output">
-                                    projects
-                                </div>
-
-
-                                <div class="terminal-output">
-                                    skills
-                                </div>
-
-
-                                <div class="terminal-output">
-                                    contact
-                                </div>
-
-
-                                <!-- Terminal Input -->
-                                <div class="terminal-input">
-
-                                    <span>$</span>
-
-                                    <input
-                                        id="terminalInput"
-                                        autocomplete="off"
-                                        placeholder="type a command...">
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- System Information -->
-                        <div class="system-panel">
-
-
-                            <!-- Status -->
-                            <div class="system-item">
-
-                                <small>STATUS</small>
-
-                                <strong class="online">
-                                    ● ONLINE
-                                </strong>
-
-                            </div>
-
-
-                            <!-- Focus -->
-                            <div class="system-item">
-
-                                <small>FOCUS</small>
-
-                                <strong>
-                                    AI / ML
-                                </strong>
-
-                            </div>
-
-
-                            <!-- Location -->
-                            <div class="system-item">
-
-                                <small>LOCATION</small>
-
-                                <strong>
-                                    INDIA
-                                </strong>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================================
-             ABOUT / PROFILE
-        ===================================================== -->
-
-        <section id="about">
-
-            <div class="container">
-
-
-                <!-- Section Header -->
-                <div class="section-head">
-
-                    <div>
-
-                        <div class="section-label">
-                            // 01 — PROFILE
-                        </div>
-
-                        <h2 class="section-title">
-                            Developer snapshot
-                        </h2>
-
-                    </div>
-
-
-                    <p class="section-description">
-
-                        A quick overview of my technical journey,
-                        projects and development interests.
-
-                    </p>
-
-                </div>
-
-
-                <!-- Metrics -->
-                <div class="metrics">
-
-
-                    <!-- Projects -->
-                    <div class="metric">
-
-                        <div
-                            class="metric-number counter"
-                            data-target="10">
-
-                            0
-
-                        </div>
-
-                        <div class="metric-label">
-                            Projects & experiments
-                        </div>
-
-                    </div>
-
-
-                    <!-- Internships -->
-                    <div class="metric">
-
-                        <div
-                            class="metric-number counter"
-                            data-target="4">
-
-                            0
-
-                        </div>
-
-                        <div class="metric-label">
-                            Internship experiences
-                        </div>
-
-                    </div>
-
-
-                    <!-- Technologies -->
-                    <div class="metric">
-
-                        <div
-                            class="metric-number counter"
-                            data-target="15">
-
-                            0
-
-                        </div>
-
-                        <div class="metric-label">
-                            Technologies explored
-                        </div>
-
-                    </div>
-
-
-                    <!-- Curiosity -->
-                    <div class="metric">
-
-                        <div
-                            class="metric-number counter"
-                            data-target="100">
-
-                            0
-
-                        </div>
-
-                        <div class="metric-label">
-                            Curiosity %
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- About Cards -->
-                <div
-                    class="about-grid"
-                    style="margin-top: 20px;">
-
-
-                    <!-- Engineering Mindset -->
-                    <div class="about-card">
-
-                        <h3>
-                            Engineering mindset
-                        </h3>
-
-                        <p>
-
-                            I enjoy converting ideas into working systems —
-                            from data preprocessing and machine learning
-                            models to web applications, automation and
-                            AI-powered developer tools.
-
-                        </p>
-
-                    </div>
-
-
-                    <!-- Current Direction -->
-                    <div class="about-card">
-
-                        <h3>
-                            Current direction
-                        </h3>
-
-                        <div class="terminal-code">
-
-                            &gt; Generative AI<br>
-                            &gt; Machine Learning<br>
-                            &gt; Data Analytics<br>
-                            &gt; LLM Applications<br>
-                            &gt; Software Systems
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================================
-             SKILLS
-        ===================================================== -->
-
-        <section id="skills">
-
-            <div class="container">
-
-
-                <!-- Section Header -->
-                <div class="section-head">
-
-                    <div>
-
-                        <div class="section-label">
-                            // 02 — CAPABILITIES
-                        </div>
-
-                        <h2 class="section-title">
-                            Technical stack
-                        </h2>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Skills Grid -->
-                <div class="skills-grid">
-
-
-                    <!-- AI / ML -->
-                    <div class="skill-card">
-
-                        <div class="skill-icon">
-
-                            <i class="fas fa-brain"></i>
-
-                        </div>
-
-                        <h3>
-                            AI & Machine Learning
-                        </h3>
-
-                        <p>
-                            Building predictive models,
-                            intelligent applications and
-                            machine learning pipelines.
-                        </p>
-
-                        <div class="skill-tags">
-
-                            <span class="skill-tag">
-                                Python
-                            </span>
-
-                            <span class="skill-tag">
-                                Scikit-learn
-                            </span>
-
-                            <span class="skill-tag">
-                                TensorFlow
-                            </span>
-
-                            <span class="skill-tag">
-                                Keras
-                            </span>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Generative AI -->
-                    <div class="skill-card">
-
-                        <div class="skill-icon">
-
-                            <i class="fas fa-robot"></i>
-
-                        </div>
-
-                        <h3>
-                            Generative AI
-                        </h3>
-
-                        <p>
-                            Developing LLM-powered applications,
-                            prompt workflows and AI developer tools.
-                        </p>
-
-                        <div class="skill-tags">
-
-                            <span class="skill-tag">
-                                LLMs
-                            </span>
-
-                            <span class="skill-tag">
-                                RAG
-                            </span>
-
-                            <span class="skill-tag">
-                                Prompt Engineering
-                            </span>
-
-                            <span class="skill-tag">
-                                Hugging Face
-                            </span>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Data Analytics -->
-                    <div class="skill-card">
-
-                        <div class="skill-icon">
-
-                            <i class="fas fa-chart-line"></i>
-
-                        </div>
-
-                        <h3>
-                            Data Analytics
-                        </h3>
-
-                        <p>
-                            Exploring datasets, extracting insights
-                            and building data-driven applications.
-                        </p>
-
-                        <div class="skill-tags">
-
-                            <span class="skill-tag">
-                                Pandas
-                            </span>
-
-                            <span class="skill-tag">
-                                NumPy
-                            </span>
-
-                            <span class="skill-tag">
-                                SQL
-                            </span>
-
-                            <span class="skill-tag">
-                                Data Viz
-                            </span>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Software Development -->
-                    <div class="skill-card">
-
-                        <div class="skill-icon">
-
-                            <i class="fas fa-code"></i>
-
-                        </div>
-
-                        <h3>
-                            Software Development
-                        </h3>
-
-                        <p>
-                            Creating web applications, APIs and
-                            database-backed software systems.
-                        </p>
-
-                        <div class="skill-tags">
-
-                            <span class="skill-tag">
-                                Streamlit
-                            </span>
-
-                            <span class="skill-tag">
-                                Flask
-                            </span>
-
-                            <span class="skill-tag">
-                                Django
-                            </span>
-
-                            <span class="skill-tag">
-                                MongoDB
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================================
-             PROJECTS
-        ===================================================== -->
-
-        <section id="projects">
-
-            <div class="container">
-
-
-                <!-- Section Header -->
-                <div class="section-head">
-
-                    <div>
-
-                        <div class="section-label">
-                            // 03 — SELECTED WORK
-                        </div>
-
-                        <h2 class="section-title">
-                            Projects
-                        </h2>
-
-                    </div>
-
-
-                    <p class="section-description">
-
-                        A collection of AI, machine learning,
-                        analytics and software projects.
-
-                    </p>
-
-                </div>
-
-
-                <!-- Project Filters -->
-                <div class="project-controls">
-
-                    <button
-                        class="filter active"
-                        data-filter="all">
-
-                        ALL
-
-                    </button>
-
-                    <button
-                        class="filter"
-                        data-filter="ai">
-
-                        AI
-
-                    </button>
-
-                    <button
-                        class="filter"
-                        data-filter="ml">
-
-                        ML
-
-                    </button>
-
-                    <button
-                        class="filter"
-                        data-filter="web">
-
-                        WEB
-
-                    </button>
-
-                    <button
-                        class="filter"
-                        data-filter="data">
-
-                        DATA
-
-                    </button>
-
-                </div>
-
-
-                <!-- Project Grid -->
-                <div class="project-grid">
-
-
-                    <!-- =================================================
-                         PROJECT 1
-                    ================================================= -->
-
-                    <article
-                        class="project"
-                        data-category="ai">
-
-                        <div class="project-top">
-
-                            <span class="project-type">
-                                GENERATIVE AI
-                            </span>
-
-                            <div class="project-links">
-
-                                <a
-                                    href="https://github.com/nishanthan18"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="GitHub">
-
-                                    <i class="fab fa-github"></i>
-
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                        <h3>
-                            Intelligent Code Review Assistant
-                        </h3>
-
-                        <p>
-
-                            AI-powered developer tool designed to
-                            analyze source code, identify issues,
-                            security problems, documentation gaps
-                            and optimization opportunities.
-
-                        </p>
-
-                        <div class="project-tech">
-
-                            <span class="tech">Python</span>
-                            <span class="tech">Streamlit</span>
-                            <span class="tech">LLMs</span>
-                            <span class="tech">Prompt Engineering</span>
-
-                        </div>
-
-                        <button
-                            class="project-button"
-                            onclick="openProject('code')">
-
-                            [ view architecture → ]
-
-                        </button>
-
-                    </article>
-
-
-                    <!-- =================================================
-                         PROJECT 2
-                    ================================================= -->
-
-                    <article
-                        class="project"
-                        data-category="web">
-
-                        <div class="project-top">
-
-                            <span class="project-type">
-                                HEALTHCARE
-                            </span>
-
-                            <div class="project-links">
-
-                                <a
-                                    href="https://github.com/nishanthan18/Arogyam.ai"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="GitHub">
-
-                                    <i class="fab fa-github"></i>
-
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                        <h3>
-                            Arogyam.ai
-                        </h3>
-
-                        <p>
-
-                            Healthcare platform designed around
-                            doctor-patient interaction, role-based
-                            dashboards, secure communication and
-                            intelligent routing.
-
-                        </p>
-
-                        <div class="project-tech">
-
-                            <span class="tech">Flask</span>
-                            <span class="tech">MySQL</span>
-                            <span class="tech">Docker</span>
-                            <span class="tech">Hugging Face</span>
-
-                        </div>
-
-                        <button
-                            class="project-button"
-                            onclick="openProject('arogyam')">
-
-                            [ view architecture → ]
-
-                        </button>
-
-                    </article>
-
-
-                    <!-- =================================================
-                         PROJECT 3
-                    ================================================= -->
-
-                    <article
-                        class="project"
-                        data-category="ml">
-
-                        <div class="project-top">
-
-                            <span class="project-type">
-                                MACHINE LEARNING
-                            </span>
-
-                            <div class="project-links">
-
-                                <a
-                                    href="https://github.com/nishanthan18"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="GitHub">
-
-                                    <i class="fab fa-github"></i>
-
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                        <h3>
-                            Employee Attrition Prediction
-                        </h3>
-
-                        <p>
-
-                            Machine learning project using the
-                            IBM HR Analytics dataset to understand
-                            employee attrition patterns and build
-                            predictive models.
-
-                        </p>
-
-                        <div class="project-tech">
-
-                            <span class="tech">Python</span>
-                            <span class="tech">Pandas</span>
-                            <span class="tech">Scikit-learn</span>
-
-                        </div>
-
-                        <button
-                            class="project-button"
-                            onclick="openProject('attrition')">
-
-                            [ view architecture → ]
-
-                        </button>
-
-                    </article>
-
-
-                    <!-- =================================================
-                         PROJECT 4
-                    ================================================= -->
-
-                    <article
-                        class="project"
-                        data-category="data">
-
-                        <div class="project-top">
-
-                            <span class="project-type">
-                                DATA / ANALYTICS
-                            </span>
-
-                            <div class="project-links">
-
-                                <a
-                                    href="https://github.com/nishanthan18/profile_matrix"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="GitHub">
-
-                                    <i class="fab fa-github"></i>
-
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                        <h3>
-                            Profile Matrix
-                        </h3>
-
-                        <p>
-
-                            Resume analysis and candidate profiling
-                            system that extracts structured information,
-                            skills and experience from resumes.
-
-                        </p>
-
-                        <div class="project-tech">
-
-                            <span class="tech">Python</span>
-                            <span class="tech">Streamlit</span>
-                            <span class="tech">Pandas</span>
-                            <span class="tech">Regex</span>
-
-                        </div>
-
-                        <button
-                            class="project-button"
-                            onclick="openProject('profile')">
-
-                            [ view architecture → ]
-
-                        </button>
-
-                    </article>
-
-
-                    <!-- =================================================
-                         PROJECT 5
-                    ================================================= -->
-
-                    <article
-                        class="project"
-                        data-category="ai">
-
-                        <div class="project-top">
-
-                            <span class="project-type">
-                                CONVERSATIONAL AI
-                            </span>
-
-                            <div class="project-links">
-
-                                <a
-                                    href="https://github.com/nishanthan18"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="GitHub">
-
-                                    <i class="fab fa-github"></i>
-
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                        <h3>
-                            ChatNexus
-                        </h3>
-
-                        <p>
-
-                            Conversational AI experiment focused on
-                            session memory, context retrieval and
-                            intelligent interactions.
-
-                        </p>
-
-                        <div class="project-tech">
-
-                            <span class="tech">Python</span>
-                            <span class="tech">ChromaDB</span>
-                            <span class="tech">LangChain</span>
-
-                        </div>
-
-                        <button
-                            class="project-button"
-                            onclick="openProject('chat')">
-
-                            [ view architecture → ]
-
-                        </button>
-
-                    </article>
-
-
-                    <!-- =================================================
-                         PROJECT 6
-                    ================================================= -->
-
-                    <article
-                        class="project"
-                        data-category="web">
-
-                        <div class="project-top">
-
-                            <span class="project-type">
-                                WEB PLATFORM
-                            </span>
-
-                            <div class="project-links">
-
-                                <a
-                                    href="https://github.com/nishanthan18"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="GitHub">
-
-                                    <i class="fab fa-github"></i>
-
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                        <h3>
-                            Cryptoverse
-                        </h3>
-
-                        <p>
-
-                            Interactive cryptocurrency dashboard
-                            focused on market information,
-                            asset movement and visualization.
-
-                        </p>
-
-                        <div class="project-tech">
-
-                            <span class="tech">React</span>
-                            <span class="tech">Chart.js</span>
-                            <span class="tech">APIs</span>
-
-                        </div>
-
-                        <button
-                            class="project-button"
-                            onclick="openProject('crypto')">
-
-                            [ view architecture → ]
-
-                        </button>
-
-                    </article>
-
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================================
-             EXPERIENCE
-        ===================================================== -->
-
-        <section id="experience">
-
-            <div class="container">
-
-
-                <!-- Section Header -->
-                <div class="section-head">
-
-                    <div>
-
-                        <div class="section-label">
-                            // 04 — EXPERIENCE
-                        </div>
-
-                        <h2 class="section-title">
-                            Engineering journey
-                        </h2>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Timeline -->
-                <div class="timeline">
-
-
-                    <!-- Experience 1 -->
-                    <div class="experience">
-
-                        <div class="experience-dot"></div>
-
-                        <div class="experience-card">
-
-                            <div class="experience-head">
-
-                                <div>
-
-                                    <h3>
-                                        Generative AI Intern
-                                    </h3>
-
-                                    <div class="company">
-                                        Sourcesys Technologies
-                                    </div>
-
-                                </div>
-
-                                <div class="date">
-                                    Mar 2026 — Jun 2026
-                                </div>
-
-                            </div>
-
-                            <ul>
-
-                                <li>
-                                    Developed AI-powered applications
-                                    using LLM and Generative AI concepts.
-                                </li>
-
-                                <li>
-                                    Worked on an Intelligent Code Review
-                                    Assistant.
-                                </li>
-
-                                <li>
-                                    Used prompt engineering and
-                                    application integration workflows.
-                                </li>
-
-                            </ul>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Experience 2 -->
-                    <div class="experience">
-
-                        <div class="experience-dot"></div>
-
-                        <div class="experience-card">
-
-                            <div class="experience-head">
-
-                                <div>
-
-                                    <h3>
-                                        Machine Learning Intern
-                                    </h3>
-
-                                    <div class="company">
-                                        V3 Analytics
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                            <ul>
-
-                                <li>
-                                    Built an employee attrition
-                                    prediction model.
-                                </li>
-
-                                <li>
-                                    Performed preprocessing,
-                                    feature engineering and evaluation.
-                                </li>
-
-                                <li>
-                                    Worked with supervised learning
-                                    techniques.
-                                </li>
-
-                            </ul>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Experience 3 -->
-                    <div class="experience">
-
-                        <div class="experience-dot"></div>
-
-                        <div class="experience-card">
-
-                            <div class="experience-head">
-
-                                <div>
-
-                                    <h3>
-                                        Artificial Intelligence Intern
-                                    </h3>
-
-                                    <div class="company">
-                                        CodSoft
-                                    </div>
-
-                                </div>
-
-                                <div class="date">
-                                    Jun 2024 — Jul 2024
-                                </div>
-
-                            </div>
-
-                            <ul>
-
-                                <li>
-                                    Developed AI models and
-                                    analyzed performance.
-                                </li>
-
-                                <li>
-                                    Worked with data preprocessing
-                                    and model deployment concepts.
-                                </li>
-
-                            </ul>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Experience 4 -->
-                    <div class="experience">
-
-                        <div class="experience-dot"></div>
-
-                        <div class="experience-card">
-
-                            <div class="experience-head">
-
-                                <div>
-
-                                    <h3>
-                                        Django Framework Intern
-                                    </h3>
-
-                                    <div class="company">
-                                        RV Tech Learn
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                            <ul>
-
-                                <li>
-                                    Built APIs and authentication
-                                    using Django.
-                                </li>
-
-                                <li>
-                                    Worked on a dynamic web application
-                                    called Adventure Planner.
-                                </li>
-
-                            </ul>
-
-                        </div>
-
-                    </div>
-
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================================
-             CONTACT
-        ===================================================== -->
-
-        <section id="contact">
-
-            <div class="container">
-
-                <div class="contact">
-
-
-                    <!-- Section Label -->
-                    <div class="section-label">
-                        // 05 — CONTACT
-                    </div>
-
-
-                    <!-- Heading -->
-                    <h2>
-
-                        Let's build something
-
-                        <span class="gradient-text">
-                            useful.
-                        </span>
-
-                    </h2>
-
-
-                    <!-- Description -->
-                    <p>
-
-                        Open to opportunities in Generative AI,
-                        Machine Learning, Data Analytics and
-                        software development.
-
-                    </p>
-
-
-                    <!-- Contact Grid -->
-                    <div class="contact-grid">
-
-
-                        <!-- Email -->
-                        <a
-                            class="contact-card"
-                            href="mailto:nishanthangs209@gmail.com">
-
-                            <i class="fas fa-envelope"></i>
-
-                            <span>EMAIL</span>
-
-                            <strong>
-                                nishanthangs209@gmail.com
-                            </strong>
-
-                        </a>
-
-
-                        <!-- GitHub -->
-                        <a
-                            class="contact-card"
-                            href="https://github.com/nishanthan18"
-                            target="_blank"
-                            rel="noopener noreferrer">
-
-                            <i class="fab fa-github"></i>
-
-                            <span>GITHUB</span>
-
-                            <strong>
-                                github.com/nishanthan18
-                            </strong>
-
-                        </a>
-
-
-                        <!-- LinkedIn -->
-                        <a
-                            class="contact-card"
-                            href="https://www.linkedin.com/in/nishanthan-gs-92a88a259/"
-                            target="_blank"
-                            rel="noopener noreferrer">
-
-                            <i class="fab fa-linkedin"></i>
-
-                            <span>LINKEDIN</span>
-
-                            <strong>
-                                Nishanthan GS
-                            </strong>
-
-                        </a>
-
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-    </main>
-
-
-    <!-- =========================================================
-         FOOTER
-    ========================================================= -->
-
-    <footer>
-
-        <div class="container">
-
-            <p>
-
-                Designed & built by Nishanthan GS
-
-                <br><br>
-
-                <span>
-                    © 2026 • AI / ML • Data • Software
-                </span>
-
-            </p>
-
-        </div>
-
-    </footer>
-
-
-    <!-- =========================================================
-         PROJECT MODAL
-    ========================================================= -->
-
-    <div
-        class="modal"
-        id="projectModal">
-
-
-        <div class="modal-box">
-
-
-            <!-- Close Button -->
-            <button
-                class="modal-close"
-                onclick="closeProject()"
-                aria-label="Close project">
-
-                <i class="fas fa-xmark"></i>
-
-            </button>
-
-
-            <!-- Project Type -->
-            <div
-                class="section-label"
-                id="modalType">
-
-                PROJECT
-
-            </div>
-
-
-            <!-- Project Title -->
-            <h2 id="modalTitle">
-                Project
-            </h2>
-
-
-            <!-- Project Description -->
-            <p id="modalDescription"></p>
-
-
-            <!-- Project Features -->
-            <div
-                class="modal-features"
-                id="modalFeatures">
-
-            </div>
-
-
-        </div>
-
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas id="bg-canvas"></canvas>
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav>
+    <a href="#home" class="logo">
+        <div class="logo-mark">N</div>
+        NISHANTHAN.GS
+    </a>
+    <div class="nav-links">
+        <a href="#about">about</a>
+        <a href="#skills">skills</a>
+        <a href="#projects">projects</a>
+        <a href="#experience">experience</a>
+        <a href="#contact">contact</a>
     </div>
+    <div class="nav-right">
+        <button class="nav-btn" onclick="openCmd()" title="Command Palette (Ctrl+K)">
+            <i class="fas fa-terminal"></i> ⌘K
+        </button>
+        <a href="mailto:nishanthangs209@gmail.com" class="nav-btn prime">Hire me</a>
+        <button class="nav-btn mobile-toggle" onclick="openCmd()"><i class="fas fa-bars"></i></button>
+    </div>
+</nav>
 
-
-    <!-- =========================================================
-         COMMAND PALETTE
-    ========================================================= -->
-
-    <div
-        class="command-overlay"
-        id="commandOverlay"
-        onclick="closeCommandOutside(event)">
-
-
-        <div class="command-box">
-
-
-            <!-- Search -->
-            <div class="command-search">
-
-                <i class="fas fa-terminal"></i>
-
-                <input
-                    id="commandSearch"
-                    placeholder="Search commands..."
-                    autocomplete="off">
-
+<!-- HERO -->
+<section id="home" class="hero">
+    <div class="wrap">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <div class="avail">
+                    <span class="avail-dot"></span>
+                    Available for opportunities
+                </div>
+                <h1 class="hero-h1">
+                    Building
+                    <span class="line2"><span class="word-gradient">intelligent</span></span>
+                    systems.
+                </h1>
+                <p class="hero-sub">
+                    I'm <strong>Nishanthan GS</strong> — an AI/ML and Data Analytics developer
+                    focused on practical software, machine learning systems, automation and
+                    data-driven applications. B.Tech in AI &amp; DS from Sri Eshwar College of Engineering (2022–2026).
+                </p>
+                <div class="hero-btns">
+                    <a href="#projects" class="btn-glow"><i class="fas fa-rocket"></i> Explore Projects</a>
+                    <a href="https://github.com/nishanthan18" target="_blank" rel="noopener" class="btn-ghost"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="https://www.linkedin.com/in/nishanthan-gs-92a88a259/" target="_blank" rel="noopener" class="btn-ghost"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                </div>
             </div>
-
-
-            <!-- Commands -->
-            <div class="commands">
-
-
-                <!-- About -->
-                <div
-                    class="command"
-                    onclick="commandGo('#about')">
-
-                    <span>
-                        Open About
-                    </span>
-
-                    <kbd>01</kbd>
-
+            <div class="hero-visual">
+                <div class="profile-frame">
+                    <div class="profile-ring"></div>
+                    <div class="profile-ring-mask"></div>
+                    <div class="profile-img">
+                        <img src="images/Nishanthan.jpg" alt="Nishanthan GS">
+                    </div>
+                    <div class="profile-badge"><i class="fas fa-circle" style="color:#00f5c4;font-size:7px;"></i>&nbsp;Open to work</div>
                 </div>
-
-
-                <!-- Skills -->
-                <div
-                    class="command"
-                    onclick="commandGo('#skills')">
-
-                    <span>
-                        Open Skills
-                    </span>
-
-                    <kbd>02</kbd>
-
+                <div class="hero-stats">
+                    <div class="stat-pill">
+                        <div class="stat-num" data-target="200" data-suffix="+">0+</div>
+                        <div class="stat-label">LeetCode Problems</div>
+                    </div>
+                    <div class="stat-pill">
+                        <div class="stat-num" data-target="4" data-suffix="+">0+</div>
+                        <div class="stat-label">Internships</div>
+                    </div>
+                    <div class="stat-pill">
+                        <div class="stat-num" data-target="7" data-suffix="">0</div>
+                        <div class="stat-label">Certifications</div>
+                    </div>
+                    <div class="stat-pill">
+                        <div class="stat-num" data-target="1611" data-suffix="">0</div>
+                        <div class="stat-label">LeetCode Contest Rating</div>
+                    </div>
                 </div>
-
-
-                <!-- Projects -->
-                <div
-                    class="command"
-                    onclick="commandGo('#projects')">
-
-                    <span>
-                        Open Projects
-                    </span>
-
-                    <kbd>03</kbd>
-
-                </div>
-
-
-                <!-- Experience -->
-                <div
-                    class="command"
-                    onclick="commandGo('#experience')">
-
-                    <span>
-                        Open Experience
-                    </span>
-
-                    <kbd>04</kbd>
-
-                </div>
-
-
-                <!-- Contact -->
-                <div
-                    class="command"
-                    onclick="commandGo('#contact')">
-
-                    <span>
-                        Contact Nishanthan
-                    </span>
-
-                    <kbd>05</kbd>
-
-                </div>
-
-
-                <!-- GitHub -->
-                <div
-                    class="command"
-                    onclick="window.open('https://github.com/nishanthan18', '_blank')">
-
-                    <span>
-                        Open GitHub
-                    </span>
-
-                    <kbd>GH</kbd>
-
-                </div>
-
-
             </div>
+        </div>
+    </div>
+    <div class="scroll-hint"><div class="scroll-line"></div>scroll</div>
+</section>
 
+<!-- ABOUT -->
+<section id="about">
+    <div class="wrap">
+        <div class="reveal">
+            <div class="sec-label">Profile</div>
+            <h2 class="sec-h2">Who I am</h2>
+            <p class="sec-desc">A quick snapshot of my background, technical journey and what drives me to build.</p>
         </div>
 
+        <div class="metrics-row" style="margin-top:40px;">
+            <div class="metric-card reveal">
+                <div class="metric-n counter" data-target="8" data-suffix="+">0+</div>
+                <div class="metric-l">Projects built</div>
+            </div>
+            <div class="metric-card reveal">
+                <div class="metric-n counter" data-target="4" data-suffix="+">0+</div>
+                <div class="metric-l">Internships completed</div>
+            </div>
+            <div class="metric-card reveal">
+                <div class="metric-n counter" data-target="7" data-suffix="+">0+</div>
+                <div class="metric-l">Certifications</div>
+            </div>
+            <div class="metric-card reveal">
+                <div class="metric-n counter" data-target="2154" data-suffix="">0</div>
+                <div class="metric-l">CodeForces rating</div>
+            </div>
+        </div>
+
+        <div class="about-grid" style="margin-top:50px;">
+            <div class="about-copy reveal">
+                <p>
+                    I'm <strong>Nishanthan GS</strong> — an AI/ML and Data Analytics developer with a B.Tech in
+                    Artificial Intelligence &amp; Data Science from Sri Eshwar College of Engineering, Coimbatore (2022–2026).
+                    I enjoy converting ideas into working systems — from <span class="hl">machine learning models</span> to
+                    full-stack AI applications.
+                </p>
+                <p>
+                    I've shipped projects like <strong>CodeSage AI</strong> (an LLM-powered code review platform with Groq &amp; Gemini APIs),
+                    <strong>Arogyam.ai</strong> (a healthcare AI advisor), <strong>ShieldFinance</strong> (an LSTM-based financial fraud
+                    detection system), and <strong>ChatNexus</strong> (a Gemini-powered website Q&amp;A tool) — plus network security
+                    tools with ESP32 and Scapy.
+                </p>
+                <p>
+                    I thrive at the intersection of ML engineering and practical software —
+                    building things that <span class="hl">actually solve real problems</span>.
+                    CodeForces Master (2154), LeetCode 200+ problems solved, LeetCode contest rating 1,611.
+                </p>
+                <div class="tags">
+                    <span class="tag">Python</span><span class="tag">Machine Learning</span>
+                    <span class="tag">Deep Learning</span><span class="tag">Generative AI</span>
+                    <span class="tag">RAG</span><span class="tag">LLMs</span>
+                    <span class="tag">Prompt Engineering</span><span class="tag">Streamlit</span>
+                    <span class="tag">Flask</span><span class="tag">Django</span>
+                    <span class="tag">Supabase</span><span class="tag">Docker</span>
+                    <span class="tag">SQL</span><span class="tag">NLP</span>
+                </div>
+            </div>
+            <div class="reveal">
+                <div class="edu-card">
+                    <div class="edu-badge"><i class="fas fa-graduation-cap"></i> Education</div>
+                    <h3>B.Tech — Artificial Intelligence &amp; Data Science</h3>
+                    <div class="inst">Sri Eshwar College of Engineering, Coimbatore</div>
+                    <div class="year">2022 – 2026 &nbsp;·&nbsp; CGPA: 7.1</div>
+                </div>
+                <div class="edu-card" style="margin-top:14px;">
+                    <div class="edu-badge" style="background:rgba(123,97,255,0.08);border-color:rgba(123,97,255,0.2);color:var(--c2);">
+                        <i class="fas fa-trophy"></i> Competitive Programming
+                    </div>
+                    <div style="font-family:'Fira Code',monospace;font-size:11px;color:var(--t2);line-height:2.3;">
+                        <div style="color:var(--c1);">→ CodeForces: Master · Rating 2154</div>
+                        <div style="color:var(--c2);">→ LeetCode: 100+ · Contest 1,488</div>
+                        <div style="color:var(--c3);">→ CodeChef: 150+ problems solved</div>
+                        <div style="color:var(--c4);">→ National Level Hackathon: PSG iTech</div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
+</section>
 
+<!-- SKILLS -->
+<section id="skills">
+    <div class="wrap">
+        <div class="reveal">
+            <div class="sec-label">Capabilities</div>
+            <h2 class="sec-h2">Technical stack</h2>
+        </div>
+        <div class="skills-grid" style="margin-top:50px;">
+            <div class="skill-card reveal">
+                <div class="skill-icon-wrap c1"><i class="fas fa-brain"></i></div>
+                <h3>AI &amp; Machine Learning</h3>
+                <p>Building predictive models, deep learning systems, and ML pipelines from research to deployment.</p>
+                <div class="skill-chips">
+                    <span class="chip">Python</span><span class="chip">Scikit-learn</span>
+                    <span class="chip">TensorFlow</span><span class="chip">Deep Learning</span>
+                    <span class="chip">NLP</span><span class="chip">LSTM</span>
+                </div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon-wrap c2"><i class="fas fa-robot"></i></div>
+                <h3>Generative AI</h3>
+                <p>LLM-powered apps, RAG pipelines, AI agents, and prompt engineering with Groq, Gemini, and Hugging Face.</p>
+                <div class="skill-chips">
+                    <span class="chip">LLMs</span><span class="chip">RAG</span>
+                    <span class="chip">Groq API</span><span class="chip">Gemini API</span>
+                    <span class="chip">Hugging Face</span><span class="chip">Prompt Eng.</span>
+                </div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon-wrap c3"><i class="fas fa-code"></i></div>
+                <h3>Web &amp; Backend</h3>
+                <p>Building full-stack applications, REST APIs, and database-backed systems with modern frameworks.</p>
+                <div class="skill-chips">
+                    <span class="chip">Streamlit</span><span class="chip">Flask</span>
+                    <span class="chip">Django</span><span class="chip">REST APIs</span>
+                    <span class="chip">Supabase</span><span class="chip">Google OAuth</span>
+                </div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon-wrap c4"><i class="fas fa-database"></i></div>
+                <h3>Data &amp; DevOps</h3>
+                <p>Data analytics, database management, containerization, and cloud platform tooling.</p>
+                <div class="skill-chips">
+                    <span class="chip">MySQL</span><span class="chip">MongoDB</span>
+                    <span class="chip">ChromaDB</span><span class="chip">Docker</span>
+                    <span class="chip">Git/GitHub</span><span class="chip">AWS</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-    <!-- =========================================================
-         JAVASCRIPT
-    ========================================================= -->
+<!-- PROJECTS -->
+<section id="projects">
+    <div class="wrap">
+        <div class="proj-top reveal">
+            <div>
+                <div class="sec-label">Selected Work</div>
+                <h2 class="sec-h2">Projects</h2>
+            </div>
+            <div class="filter-bar">
+                <button class="f-btn active" data-filter="all">ALL</button>
+                <button class="f-btn" data-filter="ai">AI</button>
+                <button class="f-btn" data-filter="ml">ML</button>
+                <button class="f-btn" data-filter="web">WEB</button>
+                <button class="f-btn" data-filter="security">SECURITY</button>
+            </div>
+        </div>
 
-    <script src="js/script.js"></script>
+        <div class="proj-grid">
 
+            <!-- CodeSage AI — Featured -->
+            <article class="proj-card featured reveal" data-category="ai">
+                <div class="featured-badge">⭐ Featured</div>
+                <div>
+                    <div class="proj-type-tag">GENERATIVE AI · 2026</div>
+                    <h3>CodeSage AI</h3>
+                    <p>AI-powered code review platform using Groq and Gemini LLMs to detect bugs, security vulnerabilities, and optimize code — with documentation and test generation. Integrated Supabase auth with Google OAuth.</p>
+                    <div class="proj-techs">
+                        <span class="tech-tag">Python</span><span class="tech-tag">Streamlit</span>
+                        <span class="tech-tag">Groq API</span><span class="tech-tag">Gemini API</span>
+                        <span class="tech-tag">Supabase</span><span class="tech-tag">Google OAuth</span>
+                    </div>
+                    <button class="proj-action" onclick="openModal('codesage')">View details <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:12px;min-width:180px;">
+                    <div style="background:rgba(0,245,196,0.06);border:1px solid rgba(0,245,196,0.15);border-radius:12px;padding:16px;">
+                        <div style="font-family:'Fira Code',monospace;font-size:9px;color:var(--t3);margin-bottom:6px;">CAPABILITIES</div>
+                        <div style="font-family:'Fira Code',monospace;font-size:11px;color:var(--c1);line-height:2.1;">
+                            <div>Bug detection</div><div>Security analysis</div>
+                            <div>Code optimization</div><div>Test generation</div>
+                        </div>
+                    </div>
+                    <div style="background:rgba(123,97,255,0.06);border:1px solid rgba(123,97,255,0.15);border-radius:12px;padding:16px;">
+                        <div style="font-family:'Fira Code',monospace;font-size:9px;color:var(--t3);margin-bottom:6px;">LLM BACKENDS</div>
+                        <div style="font-family:'Fira Code',monospace;font-size:11px;color:var(--c2);line-height:2.1;">
+                            <div>Groq API</div><div>Gemini API</div>
+                        </div>
+                    </div>
+                </div>
+            </article>
 
+            <!-- Arogyam.ai -->
+            <article class="proj-card reveal" data-category="web">
+                <div class="proj-type-tag">HEALTHCARE AI · 2025</div>
+                <h3>Arogyam.ai</h3>
+                <p>Doctor–patient consultation platform with role-based dashboards, secure real-time chat, multilingual translation, and intelligent query routing across medical specializations.</p>
+                <div class="proj-links-row">
+                    <div class="proj-techs">
+                        <span class="tech-tag">Flask</span><span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">Docker</span><span class="tech-tag">Hugging Face</span>
+                    </div>
+                    <a href="https://github.com/nishanthan18/Arogyam.ai" target="_blank" rel="noopener" class="proj-icon-link"><i class="fab fa-github"></i></a>
+                </div>
+                <button class="proj-action" onclick="openModal('arogyam')">View details <i class="fas fa-arrow-right"></i></button>
+            </article>
+
+            <!-- ChatNexus -->
+            <article class="proj-card reveal" data-category="ai">
+                <div class="proj-type-tag">GENERATIVE AI</div>
+                <h3>ChatNexus</h3>
+                <p>Gemini-powered website analyzer — paste any URL and chat with its content. Extracts article text and metadata, then answers questions grounded in that page, with a live analytics dashboard.</p>
+                <div class="proj-links-row">
+                    <div class="proj-techs">
+                        <span class="tech-tag">Python</span><span class="tech-tag">Streamlit</span>
+                        <span class="tech-tag">Gemini API</span><span class="tech-tag">newspaper3k</span>
+                    </div>
+                    <a href="https://github.com/nishanthan18/ChatNexus" target="_blank" rel="noopener" class="proj-icon-link"><i class="fab fa-github"></i></a>
+                </div>
+                <button class="proj-action" onclick="openModal('chatnexus')">View details <i class="fas fa-arrow-right"></i></button>
+            </article>
+
+            <!-- ShieldFinance (Fraud Detection) -->
+            <article class="proj-card reveal" data-category="ml">
+                <div class="proj-type-tag">MACHINE LEARNING · 2024</div>
+                <h3>ShieldFinance — Fraud Detection</h3>
+                <p>LSTM-based fraud detection model on financial transaction data. Preprocessed, trained, and evaluated the model to flag fraudulent withdrawals exceeding a threshold, with a Streamlit prediction UI.</p>
+                <div class="proj-links-row">
+                    <div class="proj-techs">
+                        <span class="tech-tag">Python</span><span class="tech-tag">LSTM</span>
+                        <span class="tech-tag">Keras</span><span class="tech-tag">Streamlit</span>
+                    </div>
+                    <a href="https://github.com/nishanthan18/ShieldFinance-Robust-Fraud-Detection-and-Prevention" target="_blank" rel="noopener" class="proj-icon-link"><i class="fab fa-github"></i></a>
+                </div>
+                <button class="proj-action" onclick="openModal('fraud')">View details <i class="fas fa-arrow-right"></i></button>
+            </article>
+
+            <!-- Cryptoverse -->
+            <article class="proj-card reveal" data-category="web">
+                <div class="proj-type-tag">WEB APP</div>
+                <h3>Cryptoverse</h3>
+                <p>A JavaScript web app for browsing live cryptocurrency market data — prices, market cap, and coin details — in a clean, responsive interface.</p>
+                <div class="proj-links-row">
+                    <div class="proj-techs">
+                        <span class="tech-tag">JavaScript</span><span class="tech-tag">React</span>
+                        <span class="tech-tag">REST APIs</span>
+                    </div>
+                    <a href="https://github.com/nishanthan18/Cryptoverse" target="_blank" rel="noopener" class="proj-icon-link"><i class="fab fa-github"></i></a>
+                </div>
+                <button class="proj-action" onclick="openModal('cryptoverse')">View details <i class="fas fa-arrow-right"></i></button>
+            </article>
+
+            <!-- Rogue Wi-Fi -->
+            <article class="proj-card reveal" data-category="security">
+                <div class="proj-type-tag">NETWORK SECURITY · 2024</div>
+                <h3>Rogue Wi-Fi &amp; Packet Analyzer</h3>
+                <p>Dual-module network security system detecting rogue access points and performing real-time packet classification to identify anomalies and threats.</p>
+                <div class="proj-links-row">
+                    <div class="proj-techs">
+                        <span class="tech-tag">ESP32</span><span class="tech-tag">Python</span>
+                        <span class="tech-tag">Scapy</span><span class="tech-tag">ML Algorithms</span>
+                    </div>
+                    <a href="https://github.com/nishanthan18" target="_blank" rel="noopener" class="proj-icon-link"><i class="fab fa-github"></i></a>
+                </div>
+                <button class="proj-action" onclick="openModal('wifi')">View details <i class="fas fa-arrow-right"></i></button>
+            </article>
+
+            <!-- Attrition -->
+            <article class="proj-card reveal" data-category="ml">
+                <div class="proj-type-tag">MACHINE LEARNING · 2024</div>
+                <h3>Employee Attrition Prediction</h3>
+                <p>Supervised ML project using the IBM HR Analytics dataset to analyze and predict employee attrition patterns with preprocessing and feature engineering.</p>
+                <div class="proj-links-row">
+                    <div class="proj-techs">
+                        <span class="tech-tag">Python</span><span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">Scikit-learn</span>
+                    </div>
+                    <a href="https://github.com/nishanthan18" target="_blank" rel="noopener" class="proj-icon-link"><i class="fab fa-github"></i></a>
+                </div>
+                <button class="proj-action" onclick="openModal('attrition')">View details <i class="fas fa-arrow-right"></i></button>
+            </article>
+
+            <!-- Profile Matrix -->
+            <article class="proj-card reveal" data-category="ai">
+                <div class="proj-type-tag">DATA / NLP</div>
+                <h3>Profile Matrix</h3>
+                <p>Fully offline, rule-based resume analyzer and shortlisting tool. Parses multi-column layouts, hyperlink-only contact info, and computes stack-wise + merged total experience — no external AI API used.</p>
+                <div class="proj-links-row">
+                    <div class="proj-techs">
+                        <span class="tech-tag">Python</span><span class="tech-tag">Regex</span>
+                        <span class="tech-tag">Streamlit</span><span class="tech-tag">Pandas</span>
+                    </div>
+                    <a href="https://github.com/nishanthan18/profile_matrix" target="_blank" rel="noopener" class="proj-icon-link"><i class="fab fa-github"></i></a>
+                </div>
+                <button class="proj-action" onclick="openModal('profile')">View details <i class="fas fa-arrow-right"></i></button>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+    <div class="wrap">
+        <div class="reveal">
+            <div class="sec-label">Journey</div>
+            <h2 class="sec-h2">Engineering experience</h2>
+        </div>
+        <div class="exp-layout">
+            <div class="timeline" style="margin-top:50px;">
+
+                <div class="exp-item reveal">
+                    <div class="exp-dot"></div>
+                    <div class="exp-date">Mar 2026 – Jun 2026</div>
+                    <h3>Generative AI Intern</h3>
+                    <div class="exp-co">Sourcesys Technologies</div>
+                    <ul>
+                        <li>Developed AI-powered applications using LLMs and Generative AI — including an Intelligent Code Review Assistant (review, security analysis, documentation, optimization).</li>
+                        <li>Integrated Groq and Gemini APIs with Streamlit using prompt engineering techniques.</li>
+                        <li>Collaborated using Git and Agile methodologies; tested and improved application performance.</li>
+                    </ul>
+                </div>
+
+                <div class="exp-item reveal">
+                    <div class="exp-dot"></div>
+                    <div class="exp-date">Jun 2024 – Jul 2024</div>
+                    <h3>Machine Learning Intern</h3>
+                    <div class="exp-co">V3 Analytics</div>
+                    <ul>
+                        <li>Built an employee attrition prediction model using the IBM HR Analytics dataset.</li>
+                        <li>Performed data preprocessing, feature engineering, model training, and evaluation.</li>
+                        <li>Applied supervised learning algorithms to improve prediction accuracy.</li>
+                    </ul>
+                </div>
+
+                <div class="exp-item reveal">
+                    <div class="exp-dot"></div>
+                    <div class="exp-date">2024</div>
+                    <h3>Artificial Intelligence Intern</h3>
+                    <div class="exp-co">CodSoft</div>
+                    <ul>
+                        <li>Developed AI models and analyzed performance metrics.</li>
+                        <li>Gained hands-on experience in data preprocessing, model deployment, and teamwork on real-world applications.</li>
+                    </ul>
+                </div>
+
+                <div class="exp-item reveal">
+                    <div class="exp-dot"></div>
+                    <div class="exp-date">2024</div>
+                    <h3>Django Framework Intern</h3>
+                    <div class="exp-co">RV Tech Learn</div>
+                    <ul>
+                        <li>Built secure APIs and user authentication using Django for Adventure Plannar — a dynamic web app.</li>
+                        <li>Collaborated within a team to apply practical development skills.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Terminal -->
+            <div class="terminal-panel reveal" style="margin-top:50px;">
+                <div class="terminal-win">
+                    <div class="term-bar">
+                        <span class="term-dot r"></span>
+                        <span class="term-dot y"></span>
+                        <span class="term-dot g"></span>
+                        <span class="term-title">nishanthan@portfolio ~ terminal</span>
+                    </div>
+                    <div class="term-body" id="termOutput">
+                        <div class="t-dim">$ system --boot</div>
+                        <div class="t-green">✓ portfolio initialized</div>
+                        <div class="t-green">✓ AI/ML modules loaded</div>
+                        <div class="t-purple">→ role: AI/ML developer</div>
+                        <div class="t-green" style="color:var(--c4);">→ location: Coimbatore, India</div>
+                        <div class="t-green">→ status: available for opportunities</div>
+                        <div class="t-dim">─────────────────────────────</div>
+                        <div class="t-dim">Try: help · about · skills · certs</div>
+                        <div class="term-input-row">
+                            <span>$</span>
+                            <input id="termInput" autocomplete="off" placeholder="type a command…">
+                        </div>
+                    </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+                    <div style="background:var(--glass);border:1px solid var(--border);border-radius:12px;padding:16px;">
+                        <div style="font-family:'Fira Code',monospace;font-size:9px;color:var(--t3);margin-bottom:8px;">CERTIFICATIONS</div>
+                        <div style="font-family:'Fira Code',monospace;font-size:10px;color:var(--c1);line-height:2.1;">
+                            <div>AWS Cloud Practitioner</div>
+                            <div>Adv. SW Eng — Walmart</div>
+                            <div>Blockchain — Coursera</div>
+                            <div>MySQL — HackerRank</div>
+                        </div>
+                    </div>
+                    <div style="background:var(--glass);border:1px solid var(--border);border-radius:12px;padding:16px;">
+                        <div style="font-family:'Fira Code',monospace;font-size:9px;color:var(--t3);margin-bottom:8px;">OPEN TO</div>
+                        <div style="font-family:'Fira Code',monospace;font-size:11px;color:var(--c2);line-height:2.1;">
+                            <div>→ Full-time roles</div>
+                            <div>→ AI/ML positions</div>
+                            <div>→ Remote / Hybrid</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="wrap">
+        <div class="contact-inner">
+            <div class="reveal">
+                <div class="sec-label">Contact</div>
+                <h2 class="contact-h2">Let's build something <span class="word-gradient">useful.</span></h2>
+                <p class="contact-sub">Open to opportunities in Generative AI, Machine Learning, Data Analytics and software development. Let's connect.</p>
+            </div>
+            <div class="contact-cards reveal">
+                <a class="contact-card" href="tel:9003587992">
+                    <i class="fas fa-phone"></i>
+                    <span>PHONE</span>
+                    <strong>9003587992</strong>
+                </a>
+                <a class="contact-card" href="mailto:nishanthangs209@gmail.com">
+                    <i class="fas fa-envelope"></i>
+                    <span>EMAIL</span>
+                    <strong>nishanthangs209@gmail.com</strong>
+                </a>
+                <a class="contact-card" href="https://github.com/nishanthan18" target="_blank" rel="noopener">
+                    <i class="fab fa-github"></i>
+                    <span>GITHUB</span>
+                    <strong>github.com/nishanthan18</strong>
+                </a>
+                <a class="contact-card" href="https://www.linkedin.com/in/nishanthan-gs-92a88a259/" target="_blank" rel="noopener">
+                    <i class="fab fa-linkedin"></i>
+                    <span>LINKEDIN</span>
+                    <strong>Nishanthan GS</strong>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="wrap">
+        Designed &amp; built by Nishanthan GS &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; AI · ML · Data · Software
+    </div>
+</footer>
+
+<!-- PROJECT MODAL -->
+<div class="modal-overlay" id="projModal" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeModal()"><i class="fas fa-xmark"></i></button>
+        <div class="modal-type" id="mType">PROJECT</div>
+        <h2 id="mTitle"></h2>
+        <p id="mDesc"></p>
+        <div class="modal-feats" id="mFeats"></div>
+    </div>
+</div>
+
+<!-- COMMAND PALETTE -->
+<div class="cmd-overlay" id="cmdPalette" onclick="closeOutside(event)">
+    <div class="cmd-box">
+        <div class="cmd-search">
+            <i class="fas fa-terminal"></i>
+            <input id="cmdInput" placeholder="Search commands…" autocomplete="off">
+        </div>
+        <div class="cmd-list">
+            <div class="cmd-item" onclick="cmdGo('#about')"><span>→ Open About</span><kbd>01</kbd></div>
+            <div class="cmd-item" onclick="cmdGo('#skills')"><span>→ Open Skills</span><kbd>02</kbd></div>
+            <div class="cmd-item" onclick="cmdGo('#projects')"><span>→ Open Projects</span><kbd>03</kbd></div>
+            <div class="cmd-item" onclick="cmdGo('#experience')"><span>→ Open Experience</span><kbd>04</kbd></div>
+            <div class="cmd-item" onclick="cmdGo('#contact')"><span>→ Contact Me</span><kbd>05</kbd></div>
+            <div class="cmd-item" onclick="window.open('https://github.com/nishanthan18','_blank');closeCmd()"><span>→ Open GitHub</span><kbd>GH</kbd></div>
+            <div class="cmd-item" onclick="window.open('https://linkedin.com/in/nishanthan-gs-92a88a259/','_blank');closeCmd()"><span>→ Open LinkedIn</span><kbd>LI</kbd></div>
+            <div class="cmd-item" onclick="window.location.href='mailto:nishanthangs209@gmail.com'"><span>→ Send Email</span><kbd>✉</kbd></div>
+        </div>
+    </div>
+</div>
+
+<script src="js/script.js"></script>
 </body>
-
 </html>

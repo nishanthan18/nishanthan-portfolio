@@ -1,1061 +1,370 @@
 /* =====================================================
-           CURSOR
-        ===================================================== */
+   CUSTOM CURSOR
+===================================================== */
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursor-ring');
+let cx = 0, cy = 0, rx = 0, ry = 0;
 
-        const cursorGlow =
-            document.getElementById("cursorGlow");
+document.addEventListener('mousemove', e => {
+    cx = e.clientX; cy = e.clientY;
+    cursor.style.left = cx + 'px';
+    cursor.style.top  = cy + 'px';
+});
 
-        document.addEventListener("mousemove", e => {
+function lerpRing() {
+    rx += (cx - rx) * 0.14;
+    ry += (cy - ry) * 0.14;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(lerpRing);
+}
+lerpRing();
 
-            cursorGlow.style.left = e.clientX + "px";
+document.querySelectorAll('a,button,.proj-card,.skill-card,.contact-card,.stat-pill,.f-btn').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+});
 
-            cursorGlow.style.top = e.clientY + "px";
+/* =====================================================
+   ANIMATED CANVAS BACKGROUND
+===================================================== */
+const canvas = document.getElementById('bg-canvas');
+const ctx    = canvas.getContext('2d');
+let W, H, pts = [], frame = 0;
 
+function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', () => { resize(); initPts(); });
+
+function initPts() {
+    pts = [];
+    const n = Math.min(90, Math.floor((W * H) / 14000));
+    for (let i = 0; i < n; i++) {
+        pts.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+            r: Math.random() * 1.8 + 0.5,
+            hue: [180, 270, 310, 200][Math.floor(Math.random()*4)]
         });
-
-
-        /* =====================================================
-           SCROLL PROGRESS
-        ===================================================== */
-
-        window.addEventListener("scroll", () => {
-
-            const scrollTop =
-                window.scrollY;
-
-            const height =
-                document.documentElement.scrollHeight -
-                window.innerHeight;
-
-            const progress =
-                (scrollTop / height) * 100;
-
-            document.getElementById("progress")
-                .style.width = progress + "%";
-
-        });
-
-
-        /* =====================================================
-           COUNTERS
-        ===================================================== */
-
-        const counters =
-            document.querySelectorAll(".counter");
-
-        const observer =
-            new IntersectionObserver(
-                entries => {
-
-                    entries.forEach(entry => {
-
-                        if (!entry.isIntersecting)
-                            return;
-
-                        const counter =
-                            entry.target;
-
-                        const target =
-                            Number(
-                                counter.dataset.target
-                            );
-
-                        let current = 0;
-
-                        const step =
-                            Math.max(
-                                1,
-                                Math.ceil(target / 30)
-                            );
-
-                        const interval =
-                            setInterval(() => {
-
-                                current += step;
-
-                                if (current >= target) {
-
-                                    current = target;
-
-                                    clearInterval(interval);
-
-                                }
-
-                                counter.textContent =
-                                    current + "+";
-
-                            }, 35);
-
-                        observer.unobserve(counter);
-
-                    });
-
-                },
-                {
-                    threshold: .5
-                }
-            );
-
-
-        counters.forEach(
-            counter =>
-                observer.observe(counter)
-        );
-
-
-        /* =====================================================
-           PROJECT FILTER
-        ===================================================== */
-
-        const filters =
-            document.querySelectorAll(".filter");
-
-        const projects =
-            document.querySelectorAll(".project");
-
-
-        filters.forEach(filter => {
-
-            filter.addEventListener("click", () => {
-
-                filters.forEach(
-                    f => f.classList.remove("active")
-                );
-
-                filter.classList.add("active");
-
-                const selected =
-                    filter.dataset.filter;
-
-
-                projects.forEach(project => {
-
-                    const category =
-                        project.dataset.category;
-
-                    if (
-                        selected === "all" ||
-                        category === selected
-                    ) {
-
-                        project.style.display = "flex";
-
-                    } else {
-
-                        project.style.display = "none";
-
-                    }
-
-                });
-
-            });
-
-        });
-
-
-        /* =====================================================
-           PROJECT MODAL DATA
-        ===================================================== */
-
-        const projectData = {
-
-            code: {
-
-                type: "GENERATIVE AI",
-
-                title:
-                    "Intelligent Code Review Assistant",
-
-                description:
-                    "A developer-focused system designed to analyze source code and provide structured feedback around quality, security, documentation and optimization.",
-
-                features: [
-
-                    "Source code analysis pipeline",
-
-                    "Bug and security issue identification",
-
-                    "Code optimization suggestions",
-
-                    "Documentation assistance",
-
-                    "Test generation workflow"
-
-                ]
-
-            },
-
-
-            arogyam: {
-
-                type: "HEALTHCARE",
-
-                title:
-                    "Arogyam.ai",
-
-                description:
-                    "A healthcare-oriented software platform focused on doctor-patient interaction and role-based workflows.",
-
-                features: [
-
-                    "Role-based user dashboards",
-
-                    "Doctor-patient workflow",
-
-                    "Secure communication",
-
-                    "Specialization routing",
-
-                    "Dockerized application"
-
-                ]
-
-            },
-
-
-            attrition: {
-
-                type: "MACHINE LEARNING",
-
-                title:
-                    "Employee Attrition Prediction",
-
-                description:
-                    "A supervised machine learning project using the IBM HR Analytics dataset to analyze factors associated with employee attrition.",
-
-                features: [
-
-                    "Data preprocessing",
-
-                    "Feature engineering",
-
-                    "Exploratory analysis",
-
-                    "Model training",
-
-                    "Model evaluation"
-
-                ]
-
-            },
-
-
-            profile: {
-
-                type: "DATA ANALYTICS",
-
-                title:
-                    "Profile Matrix",
-
-                description:
-                    "Resume analysis system that converts unstructured candidate resumes into structured information for easier candidate evaluation.",
-
-                features: [
-
-                    "Resume text extraction",
-
-                    "Contact information extraction",
-
-                    "Skill identification",
-
-                    "Experience analysis",
-
-                    "Structured candidate profiles"
-
-                ]
-
-            },
-
-
-            chat: {
-
-                type: "CONVERSATIONAL AI",
-
-                title:
-                    "ChatNexus",
-
-                description:
-                    "A conversational AI experiment focused on maintaining context and retrieving relevant information during interactions.",
-
-                features: [
-
-                    "Session memory",
-
-                    "Context retrieval",
-
-                    "Vector database integration",
-
-                    "Conversation management"
-
-                ]
-
-            },
-
-
-            crypto: {
-
-                type: "WEB PLATFORM",
-
-                title:
-                    "Cryptoverse",
-
-                description:
-                    "Interactive cryptocurrency visualization platform for exploring market information and asset movements.",
-
-                features: [
-
-                    "Market information",
-
-                    "Interactive charts",
-
-                    "Asset tracking",
-
-                    "Responsive interface"
-
-                ]
-
-            }
-
-        };
-
-
-        function openProject(id) {
-
-            const project =
-                projectData[id];
-
-            if (!project)
-                return;
-
-            document.getElementById(
-                "modalType"
-            ).textContent =
-                project.type;
-
-            document.getElementById(
-                "modalTitle"
-            ).textContent =
-                project.title;
-
-            document.getElementById(
-                "modalDescription"
-            ).textContent =
-                project.description;
-
-
-            const featureContainer =
-                document.getElementById(
-                    "modalFeatures"
-                );
-
-            featureContainer.innerHTML = "";
-
-
-            project.features.forEach(feature => {
-
-                const div =
-                    document.createElement("div");
-
-                div.className =
-                    "modal-feature";
-
-                div.innerHTML =
-                    `<i class="fas fa-check"></i>${feature}`;
-
-                featureContainer.appendChild(div);
-
-            });
-
-
-            document.getElementById(
-                "projectModal"
-            ).classList.add("show");
-
-        }
-
-
-        function closeProject() {
-
-            document.getElementById(
-                "projectModal"
-            ).classList.remove("show");
-
-        }
-
-
-        document.getElementById(
-            "projectModal"
-        ).addEventListener(
-            "click",
-            e => {
-
-                if (
-                    e.target.id === "projectModal"
-                ) {
-
-                    closeProject();
-
-                }
-
-            }
-        );
-
-
-        /* =====================================================
-           COMMAND PALETTE
-        ===================================================== */
-
-        function openCommandPalette() {
-
-            document.getElementById(
-                "commandOverlay"
-            ).classList.add("show");
-
-            setTimeout(() => {
-
-                document.getElementById(
-                    "commandSearch"
-                ).focus();
-
-            }, 100);
-
-        }
-
-
-        function closeCommandPalette() {
-
-            document.getElementById(
-                "commandOverlay"
-            ).classList.remove("show");
-
-        }
-
-
-        function closeCommandOutside(event) {
-
-            if (
-                event.target.id ===
-                "commandOverlay"
-            ) {
-
-                closeCommandPalette();
-
-            }
-
-        }
-
-
-        function commandGo(target) {
-
-            closeCommandPalette();
-
-            document.querySelector(target)
-                ?.scrollIntoView({
-                    behavior: "smooth"
-                });
-
-        }
-
-
-        document.addEventListener(
-            "keydown",
-            e => {
-
-                if (
-                    (e.ctrlKey || e.metaKey) &&
-                    e.key.toLowerCase() === "k"
-                ) {
-
-                    e.preventDefault();
-
-                    openCommandPalette();
-
-                }
-
-
-                if (e.key === "Escape") {
-
-                    closeCommandPalette();
-
-                    closeProject();
-
-                }
-
-            }
-        );
-
-
-        /* =====================================================
-           TERMINAL
-        ===================================================== */
-
-        const terminalInput =
-            document.getElementById(
-                "terminalInput"
-            );
-
-        const terminalOutput =
-            document.getElementById(
-                "terminalOutput"
-            );
-
-
-        terminalInput.addEventListener(
-            "keydown",
-            e => {
-
-                if (e.key !== "Enter")
-                    return;
-
-                const command =
-                    terminalInput.value
-                    .trim()
-                    .toLowerCase();
-
-
-                if (!command)
-                    return;
-
-
-                const line =
-                    document.createElement("div");
-
-                line.className =
-                    "terminal-line";
-
-                line.textContent =
-                    "$ " + command;
-
-                terminalOutput.insertBefore(
-                    line,
-                    terminalInput.parentElement
-                );
-
-
-                let response = "";
-
-
-                switch(command) {
-
-                    case "help":
-
-                        response =
-                            "Commands: about | skills | projects | experience | contact | clear";
-
-                        break;
-
-
-                    case "about":
-
-                        response =
-                            "AI/ML + Data Analytics developer building practical intelligent systems.";
-
-                        break;
-
-
-                    case "skills":
-
-                        response =
-                            "Python | ML | GenAI | SQL | Streamlit | Flask | Django | Data Analytics";
-
-                        break;
-
-
-                    case "projects":
-
-                        response =
-                            "Projects loaded → Code Review Assistant | Arogyam.ai | Profile Matrix | ChatNexus";
-
-                        break;
-
-
-                    case "experience":
-
-                        response =
-                            "Sourcesys Technologies | V3 Analytics | CodSoft | RV Tech Learn";
-
-                        break;
-
-
-                    case "contact":
-
-                        response =
-                            "Email → nishanthangs209@gmail.com";
-
-                        break;
-
-
-                    case "clear":
-
-                        terminalOutput.innerHTML =
-                            `<div class="terminal-input">
-
-                                <span>$</span>
-
-                                <input
-                                    id="terminalInput"
-                                    autocomplete="off"
-                                    placeholder="type a command...">
-
-                            </div>`;
-
-                        reconnectTerminal();
-
-                        return;
-
-
-                    default:
-
-                        response =
-                            `command not found: ${command}. Type "help".`;
-
-                }
-
-
-                const output =
-                    document.createElement("div");
-
-                output.className =
-                    command === "clear"
-                        ? "terminal-output"
-                        : "terminal-output";
-
-                output.textContent =
-                    "→ " + response;
-
-
-                terminalOutput.insertBefore(
-                    output,
-                    terminalInput.parentElement
-                );
-
-
-                terminalInput.value = "";
-
-                terminalOutput.scrollTop =
-                    terminalOutput.scrollHeight;
-
-            }
-        );
-
-
-        function reconnectTerminal() {
-
-            const newInput =
-                document.getElementById(
-                    "terminalInput"
-                );
-
-            newInput.addEventListener(
-                "keydown",
-                e => {
-
-                    if (e.key === "Enter") {
-
-                        location.reload();
-
-                    }
-
-                }
-            );
-
-            newInput.focus();
-
-        }
-
-
-        /* =====================================================
-           ACTIVE NAVIGATION
-        ===================================================== */
-
-        const sections =
-            document.querySelectorAll(
-                "section[id]"
-            );
-
-        const navItems =
-            document.querySelectorAll(
-                ".nav-links a"
-            );
-
-
-        window.addEventListener(
-            "scroll",
-            () => {
-
-                let current = "";
-
-                sections.forEach(section => {
-
-                    const top =
-                        section.offsetTop - 180;
-
-                    if (
-                        window.scrollY >= top
-                    ) {
-
-                        current =
-                            section.id;
-
-                    }
-
-                });
-
-
-                navItems.forEach(link => {
-
-                    link.classList.remove(
-                        "active"
-                    );
-
-                    if (
-                        link.getAttribute("href") ===
-                        "#" + current
-                    ) {
-
-                        link.classList.add(
-                            "active"
-                        );
-
-                    }
-
-                });
-
-            }
-        );
-
-
-        /* =====================================================
-           COMMAND SEARCH
-        ===================================================== */
-
-        const commandSearch =
-            document.getElementById(
-                "commandSearch"
-            );
-
-
-        commandSearch.addEventListener(
-            "input",
-            () => {
-
-                const value =
-                    commandSearch.value
-                    .toLowerCase();
-
-
-                document
-                    .querySelectorAll(".command")
-                    .forEach(command => {
-
-                        command.style.display =
-                            command.textContent
-                            .toLowerCase()
-                            .includes(value)
-                                ? "flex"
-                                : "none";
-
-                    });
-
-            }
-        );
-
-
-        /* =====================================================
-           NEURAL NETWORK BACKGROUND
-        ===================================================== */
-
-        const canvas =
-            document.getElementById(
-                "network"
-            );
-
-        const ctx =
-            canvas.getContext("2d");
-
-
-        let particles = [];
-
-        let mouse = {
-            x: null,
-            y: null
-        };
-
-
-        function resizeCanvas() {
-
-            canvas.width =
-                window.innerWidth;
-
-            canvas.height =
-                window.innerHeight;
-
-        }
-
-
-        resizeCanvas();
-
-
-        window.addEventListener(
-            "resize",
-            resizeCanvas
-        );
-
-
-        window.addEventListener(
-            "mousemove",
-            e => {
-
-                mouse.x =
-                    e.clientX;
-
-                mouse.y =
-                    e.clientY;
-
-            }
-        );
-
-
-        class Particle {
-
-            constructor() {
-
-                this.x =
-                    Math.random() *
-                    canvas.width;
-
-                this.y =
-                    Math.random() *
-                    canvas.height;
-
-                this.vx =
-                    (Math.random() - .5)
-                    * .45;
-
-                this.vy =
-                    (Math.random() - .5)
-                    * .45;
-
-                this.size =
-                    Math.random() * 1.5 + .6;
-
-            }
-
-
-            update() {
-
-                this.x += this.vx;
-
-                this.y += this.vy;
-
-
-                if (
-                    this.x < 0 ||
-                    this.x > canvas.width
-                ) {
-
-                    this.vx *= -1;
-
-                }
-
-
-                if (
-                    this.y < 0 ||
-                    this.y > canvas.height
-                ) {
-
-                    this.vy *= -1;
-
-                }
-
-
-                if (mouse.x !== null) {
-
-                    const dx =
-                        mouse.x - this.x;
-
-                    const dy =
-                        mouse.y - this.y;
-
-                    const distance =
-                        Math.sqrt(
-                            dx * dx +
-                            dy * dy
-                        );
-
-
-                    if (distance < 140) {
-
-                        this.x -=
-                            dx / distance * .25;
-
-                        this.y -=
-                            dy / distance * .25;
-
-                    }
-
-                }
-
-            }
-
-
-            draw() {
-
+    }
+}
+initPts();
+
+function drawCanvas() {
+    ctx.clearRect(0, 0, W, H);
+    frame++;
+
+    // Nebula blobs
+    const blobs = [
+        { x: W * 0.15, y: H * 0.2,  r: W * 0.25, c: 'rgba(0,245,196,0.025)' },
+        { x: W * 0.8,  y: H * 0.3,  r: W * 0.2,  c: 'rgba(123,97,255,0.03)' },
+        { x: W * 0.5,  y: H * 0.8,  r: W * 0.22, c: 'rgba(255,78,205,0.02)' },
+    ];
+    blobs.forEach(b => {
+        const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+        g.addColorStop(0, b.c);
+        g.addColorStop(1, 'transparent');
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = g;
+        ctx.fill();
+    });
+
+    // Particles
+    pts.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+        // Mouse repulsion
+        const dx = cx - p.x, dy = cy - p.y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 120) { p.x -= dx / dist * 0.4; p.y -= dy / dist * 0.4; }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${p.hue},80%,60%,0.6)`;
+        ctx.fill();
+    });
+
+    // Connections
+    for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+            const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+            const d = Math.sqrt(dx*dx + dy*dy);
+            if (d < 130) {
+                const op = (1 - d/130) * 0.15;
                 ctx.beginPath();
-
-                ctx.arc(
-                    this.x,
-                    this.y,
-                    this.size,
-                    0,
-                    Math.PI * 2
-                );
-
-                ctx.fillStyle =
-                    "rgba(34,211,238,.75)";
-
-                ctx.fill();
-
+                ctx.moveTo(pts[i].x, pts[i].y);
+                ctx.lineTo(pts[j].x, pts[j].y);
+                ctx.strokeStyle = `rgba(0,245,196,${op})`;
+                ctx.lineWidth = 0.6;
+                ctx.stroke();
             }
-
         }
+    }
+    requestAnimationFrame(drawCanvas);
+}
+drawCanvas();
 
+/* =====================================================
+   SCROLL PROGRESS
+===================================================== */
+window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    document.getElementById('progress').style.width = (window.scrollY / h * 100) + '%';
+    // Nav scroll state
+    document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 50);
+});
 
-        function createParticles() {
-
-            particles = [];
-
-            const amount =
-                window.innerWidth < 600
-                    ? 35
-                    : 80;
-
-
-            for (
-                let i = 0;
-                i < amount;
-                i++
-            ) {
-
-                particles.push(
-                    new Particle()
-                );
-
-            }
-
+/* =====================================================
+   REVEAL ON SCROLL
+===================================================== */
+const revObs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+            setTimeout(() => e.target.classList.add('visible'), i * 60);
+            revObs.unobserve(e.target);
         }
+    });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
 
+/* =====================================================
+   COUNTERS
+===================================================== */
+const cntObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = +el.dataset.target;
+        const suffix = el.dataset.suffix || '+';
+        let n = 0;
+        const step = Math.max(1, Math.ceil(target / 40));
+        const tick = setInterval(() => {
+            n = Math.min(n + step, target);
+            el.textContent = n + suffix;
+            if (n >= target) clearInterval(tick);
+        }, 30);
+        cntObs.unobserve(el);
+    });
+}, { threshold: 0.6 });
+document.querySelectorAll('[data-target]').forEach(el => cntObs.observe(el));
 
-        createParticles();
+/* =====================================================
+   MAGNETIC SKILL CARDS
+===================================================== */
+document.querySelectorAll('.skill-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width) * 100;
+        const y = ((e.clientY - r.top) / r.height) * 100;
+        card.style.setProperty('--mx', x + '%');
+        card.style.setProperty('--my', y + '%');
+    });
+});
 
+/* =====================================================
+   PROJECT FILTERS
+===================================================== */
+const fBtns = document.querySelectorAll('.f-btn');
+const pCards = document.querySelectorAll('.proj-card');
 
-        function animateNetwork() {
+fBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        fBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.filter;
+        pCards.forEach(c => {
+            const show = cat === 'all' || c.dataset.category === cat;
+            c.style.display = show ? 'flex' : 'none';
+        });
+    });
+});
 
-            ctx.clearRect(
-                0,
-                0,
-                canvas.width,
-                canvas.height
-            );
+/* =====================================================
+   PROJECT MODAL
+   (ids below match the onclick="openModal('id')" calls in index.html)
+===================================================== */
+const PROJECTS = {
+    codesage: {
+        type: 'GENERATIVE AI · 2026',
+        title: 'CodeSage AI — Intelligent Code Review Assistant',
+        desc: 'An AI-powered code review platform using Groq and Gemini LLMs to detect bugs, security vulnerabilities, and optimize code, with documentation and test generation. Integrated Supabase authentication with Google OAuth for secure user access.',
+        feats: ['Bug & security vulnerability detection','Code optimization suggestions','Auto-generated documentation','Test generation workflow','Supabase auth + Google OAuth','Groq & Gemini LLM backends']
+    },
+    arogyam: {
+        type: 'HEALTHCARE AI · 2025',
+        title: 'Arogyam.ai — Personalized Healthcare Advisor',
+        desc: 'A doctor–patient consultation platform with role-based dashboards, secure real-time chat, multilingual translation, and intelligent query routing across medical specializations.',
+        feats: ['Role-based dashboards (doctor/patient)','Secure real-time chat','Google Cloud Translation for multilingual support','Specialization-based query routing','Dockerized deployment','Hugging Face Transformers integration']
+    },
+    fraud: {
+        type: 'MACHINE LEARNING · 2024',
+        title: 'ShieldFinance — Financial Fraud Detection',
+        desc: 'An LSTM-based fraud detection model trained on financial transaction data. Preprocessed transaction records, trained and evaluated the model, and shipped a Streamlit frontend to flag fraudulent withdrawals exceeding a set threshold.',
+        feats: ['LSTM sequence model (Keras/TensorFlow)','Feature engineering pipeline','Threshold-based fraud flagging','Model scaler + saved .keras/.h5 artifacts','Streamlit prediction frontend','Trained on transaction history dataset']
+    },
+    wifi: {
+        type: 'NETWORK SECURITY · 2024',
+        title: 'Rogue Wi-Fi & Packet Analyzer',
+        desc: 'A dual-module network security system detecting rogue access points and performing real-time packet classification to identify anomalies and threats.',
+        feats: ['Rogue access point detection (ESP32)','Real-time packet capture & classification (Scapy)','ML-based anomaly detection','Streamlit monitoring dashboard']
+    },
+    attrition: {
+        type: 'MACHINE LEARNING · 2024',
+        title: 'Employee Attrition Prediction',
+        desc: 'A supervised machine learning project using the IBM HR Analytics dataset to analyze and predict employee attrition patterns.',
+        feats: ['Data preprocessing pipeline','Feature engineering','Exploratory data analysis','Supervised model training','Cross-validation & evaluation','Feature importance analysis']
+    },
+    profile: {
+        type: 'DATA / NLP',
+        title: 'Profile Matrix — Resume Analyzer & Shortlisting Tool',
+        desc: 'A fully offline, rule-based resume parser and candidate shortlisting app. No external AI/LLM API is used — extraction runs entirely on regex, date parsing, and a built-in keyword database. Computes stack-wise and merged total experience, and flags fields it could not confidently detect instead of leaving them blank.',
+        feats: ['Multi-column PDF/DOCX parsing incl. hyperlink-only contact links','Stack-wise experience breakdown (not one inflated total)','Overlap-aware total experience calculation','Project & tech-stack extraction table','Multi-resume shortlisting with CSV export','Dark/light theme toggle']
+    },
+    chatnexus: {
+        type: 'GENERATIVE AI',
+        title: 'ChatNexus — AI Website Analyzer',
+        desc: 'A Streamlit app that scrapes any given URL and lets you have a conversation with its content using the Gemini API. Extracts article text, title, and publish metadata, then answers follow-up questions grounded in that page.',
+        feats: ['URL content extraction (newspaper3k)','Gemini-powered Q&A over page content','Persistent chat history per session','Live analytics: questions asked & sites analyzed','Custom Streamlit UI/theming']
+    },
+    cryptoverse: {
+        type: 'WEB APP',
+        title: 'Cryptoverse — Crypto Market Tracker',
+        desc: 'A JavaScript web app for browsing live cryptocurrency market data — prices, market cap, and coin details — in a clean, browsable interface.',
+        feats: ['Live crypto market data','Coin listing & detail views','Responsive JavaScript frontend']
+    }
+};
 
+function openModal(id) {
+    const p = PROJECTS[id]; if (!p) return;
+    document.getElementById('mType').textContent = p.type;
+    document.getElementById('mTitle').textContent = p.title;
+    document.getElementById('mDesc').textContent = p.desc;
+    document.getElementById('mFeats').innerHTML = p.feats.map(f =>
+        `<div class="modal-feat"><i class="fas fa-check-circle"></i>${f}</div>`).join('');
+    document.getElementById('projModal').classList.add('show');
+}
+function closeModal() { document.getElementById('projModal').classList.remove('show'); }
+document.getElementById('projModal').addEventListener('click', e => { if(e.target.id==='projModal') closeModal(); });
+window.openModal = openModal;
+window.closeModal = closeModal;
 
-            particles.forEach(
-                particle => {
+/* =====================================================
+   COMMAND PALETTE
+===================================================== */
+function openCmd() {
+    document.getElementById('cmdPalette').classList.add('show');
+    setTimeout(() => document.getElementById('cmdInput').focus(), 80);
+}
+function closeCmd() { document.getElementById('cmdPalette').classList.remove('show'); }
+function closeOutside(e) { if(e.target.id==='cmdPalette') closeCmd(); }
 
-                    particle.update();
+document.getElementById('cmdInput').addEventListener('input', function() {
+    const val = this.value.toLowerCase();
+    document.querySelectorAll('.cmd-item').forEach(el => {
+        el.style.display = el.textContent.toLowerCase().includes(val) ? 'flex' : 'none';
+    });
+});
 
-                    particle.draw();
+document.addEventListener('keydown', e => {
+    if ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k') { e.preventDefault(); openCmd(); }
+    if (e.key==='Escape') { closeCmd(); closeModal(); }
+});
 
-                }
-            );
+function cmdGo(target) {
+    closeCmd();
+    document.querySelector(target)?.scrollIntoView({ behavior:'smooth' });
+}
+window.openCmd = openCmd; window.closeCmd = closeCmd; window.closeOutside = closeOutside; window.cmdGo = cmdGo;
 
+/* =====================================================
+   TERMINAL
+===================================================== */
+const tInput  = document.getElementById('termInput');
+const tOutput = document.getElementById('termOutput');
 
-            for (
-                let i = 0;
-                i < particles.length;
-                i++
-            ) {
+const COMMANDS = {
+    help:       () => `Commands: about | skills | projects | experience | contact | stack | status | clear`,
+    about:      () => `AI/ML & Data Analytics developer — B.Tech (AI & DS), Sri Eshwar College of Engineering, 2022-2026.`,
+    skills:     () => `Python · ML · GenAI · RAG · LLMs · SQL · Streamlit · Flask · Django · Pandas`,
+    stack:      () => `→ AI: Scikit-learn · TensorFlow · ChromaDB · Ollama\n→ Web: Streamlit · Flask · Supabase · React`,
+    projects:   () => `CodeSage AI · Arogyam.ai · ShieldFinance · Rogue Wi-Fi Detector · Attrition Predictor · Profile Matrix · ChatNexus · Cryptoverse`,
+    experience: () => `Sourcesys Technologies → V3 Analytics → CodSoft → RV Tech Learn`,
+    contact:    () => `nishanthangs209@gmail.com · github.com/nishanthan18`,
+    status:     () => `→ B.Tech (AI & DS) — graduated 2026\n→ Sri Eshwar College of Engineering\n→ Available for full-time opportunities`,
+    clear:      () => '__clear__'
+};
 
-                for (
-                    let j = i + 1;
-                    j < particles.length;
-                    j++
-                ) {
+function addLine(text, cls) {
+    text.split('\n').forEach(line => {
+        const d = document.createElement('div');
+        d.className = cls || 't-dim';
+        d.textContent = line;
+        tOutput.insertBefore(d, tInput.parentElement);
+    });
+    tOutput.scrollTop = tOutput.scrollHeight;
+}
 
-                    const dx =
-                        particles[i].x -
-                        particles[j].x;
+tInput.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    const cmd = tInput.value.trim().toLowerCase();
+    if (!cmd) return;
+    addLine('$ ' + cmd, 't-dim');
+    tInput.value = '';
 
-                    const dy =
-                        particles[i].y -
-                        particles[j].y;
+    const fn = COMMANDS[cmd];
+    if (!fn) { addLine(`command not found: ${cmd}. Try "help"`, 't-pink'); return; }
+    const res = fn();
+    if (res === '__clear__') {
+        Array.from(tOutput.children).forEach(c => { if(c !== tInput.parentElement) c.remove(); });
+    } else {
+        addLine(res, 't-green');
+    }
+});
 
-                    const distance =
-                        Math.sqrt(
-                            dx * dx +
-                            dy * dy
-                        );
+/* =====================================================
+   ACTIVE NAV
+===================================================== */
+const secs = document.querySelectorAll('section[id]');
+const navAs = document.querySelectorAll('.nav-links a');
 
+window.addEventListener('scroll', () => {
+    let cur = '';
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 200) cur = s.id; });
+    navAs.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+}, { passive: true });
 
-                    if (distance < 120) {
+/* =====================================================
+   MOBILE MENU → reuse cmd palette
+===================================================== */
+document.querySelector('.mobile-toggle')?.addEventListener('click', openCmd);
 
-                        const opacity =
-                            1 -
-                            distance / 120;
+/* =====================================================
+   TILT PROJECT CARDS
+===================================================== */
+document.querySelectorAll('.proj-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `translateY(-8px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg)`;
+        card.style.transformOrigin = 'center center';
+    });
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+    });
+});
 
-
-                        ctx.beginPath();
-
-                        ctx.moveTo(
-                            particles[i].x,
-                            particles[i].y
-                        );
-
-                        ctx.lineTo(
-                            particles[j].x,
-                            particles[j].y
-                        );
-
-                        ctx.strokeStyle =
-                            `rgba(34,211,238,${opacity * .12})`;
-
-                        ctx.lineWidth =
-                            .6;
-
-                        ctx.stroke();
-
-                    }
-
-                }
-
-            }
-
-
-            requestAnimationFrame(
-                animateNetwork
-            );
-
-        }
-
-
-        animateNetwork();
-
-
-        /* =====================================================
-           INITIAL LOG
-        ===================================================== */
-
-        console.log(
-            "%cNISHANTHAN GS",
-            "color:#22d3ee;font-size:20px;font-weight:bold"
-        );
-
-        console.log(
-            "%cWelcome to the portfolio system.",
-            "color:#94a3b8;font-size:12px"
-        );
-
-        console.log(
-            "%cTry the terminal commands or press Ctrl + K.",
-            "color:#a78bfa;font-size:12px"
-        );
+/* =====================================================
+   INITIAL LOG
+===================================================== */
+console.log('%cNISHANTHAN GS', 'font-size:20px;font-weight:900;color:#00f5c4;');
+console.log('%cAI · ML · Data Analytics Developer', 'color:#7b61ff;font-size:12px;');
+console.log('%cCtrl+K for command palette', 'color:#3d5070;font-size:11px;');

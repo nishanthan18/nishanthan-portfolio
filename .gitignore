@@ -7,3 +7,10 @@ public/assets/images/
 *.gif
 *.svg
 *.webp
+.vercel
+.env*
+.env.local
+node_modules/
+.env
+.env.local
+.env.*.local
